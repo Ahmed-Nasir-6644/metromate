@@ -469,8 +469,10 @@ const FindRoutesPage = () => {
     ];
 
     // ---- Detail Modal - Updated for reference backend field names ----
-    const DetailModal = ({ route, onClose }) => {
+    const RouteDetailModal = ({ route, onClose }) => {
         if (!route) return null;
+        const routeIndex = routes.findIndex(r => r === route);
+        const isSelectedInMain = selectedRouteIndex === routeIndex;
         // Support both old and new field names for compatibility
         const segments = route.routeSegments || route.route_segments || [];
         const stops = route.routeStops || route.path_stops || [];
@@ -498,43 +500,43 @@ const FindRoutesPage = () => {
                 >
                     {/* Drag handle */}
                     <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 2px', flexShrink: 0 }}>
-                        <div style={{ width: 36, height: 4, borderRadius: 99, backgroundColor: '#e5e7eb' }} />
+                        <div style={{ width: 36, height: 4, borderRadius: 99, backgroundColor: theme === 'dark' ? '#334155' : '#e5e7eb' }} />
                     </div>
 
                     {/* Header */}
-                    <div style={{ padding: '8px 14px 10px', borderBottom: '1px solid #f3f4f6', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexShrink: 0, minWidth: 0 }}>
+                    <div style={{ padding: '8px 14px 10px', borderBottom: `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}`, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexShrink: 0, minWidth: 0 }}>
                         <div style={{ minWidth: 0, flex: 1 }}>
-                            <p style={{ fontSize: 9, fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 2px' }}>Route Details</p>
-                            <h3 style={{ fontSize: 13, fontWeight: 700, color: '#111827', margin: 0, wordBreak: 'break-word', lineHeight: '1.35', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                            <p style={{ fontSize: 9, fontWeight: 700, color: theme === 'dark' ? '#94a3b8' : '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 2px' }}>Route Details</p>
+                            <h3 style={{ fontSize: 13, fontWeight: 700, color: theme === 'dark' ? '#f8fafc' : '#111827', margin: 0, wordBreak: 'break-word', lineHeight: '1.35', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                                 {fromStop?.stop_name || stops[0]?.stop_name || 'Start'} → {toStop?.stop_name || stops[stops.length - 1]?.stop_name || 'End'}
                             </h3>
                         </div>
-                        <button onClick={onClose} style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 9, border: '1px solid #e5e7eb', background: '#f9fafb', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <X size={15} color="#6b7280" />
+                        <button onClick={onClose} style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 9, border: `1px solid ${theme === 'dark' ? '#334155' : '#e5e7eb'}`, background: theme === 'dark' ? '#1e293b' : '#f9fafb', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <X size={15} color={theme === 'dark' ? '#94a3b8' : '#6b7280'} />
                         </button>
                     </div>
 
                     {/* Stats — 2-column grid */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', borderBottom: '1px solid #f3f4f6', flexShrink: 0, width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', borderBottom: `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}`, flexShrink: 0, width: '100%', boxSizing: 'border-box' }}>
                         {[
                             { Icon: Clock, label: 'Duration', value: formatTime(totalTime), color: '#f97316' },
                             { Icon: Repeat2, label: 'Transfers', value: totalTransfers, color: '#3b82f6' },
-                            { Icon: Bus, label: 'Stops', value: totalStops, color: '#6b7280' },
+                            { Icon: Bus, label: 'Stops', value: totalStops, color: theme === 'dark' ? '#94a3b8' : '#6b7280' },
                             { Icon: Banknote, label: 'Est. Fare', value: fareLabel, color: '#10b981' },
                         ].map(({ Icon, label, value, color }, idx) => (
                             <div key={label} style={{
                                 padding: '10px 8px',
                                 textAlign: 'center',
-                                borderRight: idx % 2 === 0 ? '1px solid #f3f4f6' : 'none',
-                                borderBottom: idx < 2 ? '1px solid #f3f4f6' : 'none',
+                                borderRight: idx % 2 === 0 ? `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}` : 'none',
+                                borderBottom: idx < 2 ? `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}` : 'none',
                                 minWidth: 0,
                                 boxSizing: 'border-box',
                             }}>
                                 <div style={{ width: 28, height: 28, borderRadius: 8, background: `${color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 4px' }}>
                                     <Icon size={14} color={color} />
                                 </div>
-                                <p style={{ fontSize: 9, color: '#9ca3af', margin: '0 0 2px', fontWeight: 500 }}>{label}</p>
-                                <p style={{ fontSize: 12, fontWeight: 700, color: '#111827', margin: 0 }}>{value}</p>
+                                <p style={{ fontSize: 9, color: theme === 'dark' ? '#64748b' : '#9ca3af', margin: '0 0 2px', fontWeight: 500 }}>{label}</p>
+                                <p style={{ fontSize: 12, fontWeight: 700, color: theme === 'dark' ? '#f1f5f9' : '#111827', margin: 0 }}>{value}</p>
                             </div>
                         ))}
                     </div>
@@ -608,7 +610,7 @@ const FindRoutesPage = () => {
                     </div>
 
                     {/* Footer — full width buttons stacked on mobile */}
-                    <div style={{ padding: '10px 14px', paddingBottom: 'max(14px, env(safe-area-inset-bottom, 14px))', borderTop: '1px solid #f3f4f6', display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, backgroundColor: '#fff', boxSizing: 'border-box' }}>
+                    <div style={{ padding: '10px 14px', paddingBottom: 'max(14px, env(safe-area-inset-bottom, 14px))', borderTop: `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}`, display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, backgroundColor: theme === 'dark' ? '#0f172a' : '#fff', boxSizing: 'border-box' }}>
                         <button
                             onClick={() => { onClose(); handleShowOnMap(route); }}
                             style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 12px', borderRadius: 14, background: '#eff6ff', color: '#2563eb', fontWeight: 700, fontSize: 14, border: '1px solid #bfdbfe', cursor: 'pointer', boxSizing: 'border-box' }}
@@ -617,7 +619,7 @@ const FindRoutesPage = () => {
                         </button>
                         <button
                             onClick={onClose}
-                            style={{ width: '100%', padding: '13px 20px', borderRadius: 14, background: '#f3f4f6', color: '#374151', fontWeight: 600, fontSize: 14, border: 'none', cursor: 'pointer', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '13px 20px', borderRadius: 14, background: theme === 'dark' ? '#1e293b' : '#f3f4f6', color: theme === 'dark' ? '#94a3b8' : '#374151', fontWeight: 600, fontSize: 14, border: 'none', cursor: 'pointer', boxSizing: 'border-box' }}
                         >
                             Close
                         </button>
@@ -829,7 +831,7 @@ const FindRoutesPage = () => {
 
                                         <div className="p-6 md:p-7">
                                             {/* Top row */}
-                                            <div className="flex items-start justify-between gap-4 mb-5">
+                                            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
                                                 <div className="flex items-center gap-2 flex-wrap">
                                                     <span className={`text-xs font-bold px-3 py-1.5 rounded-full border ${colorClass}`}>{label}</span>
                                                     {isDirect && (
@@ -841,7 +843,7 @@ const FindRoutesPage = () => {
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="flex items-center gap-2 shrink-0">
+                                                <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-start sm:justify-end">
                                                     {/* Favourite button */}
                                                     <button
                                                         onClick={(e) => {
