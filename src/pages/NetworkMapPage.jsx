@@ -319,7 +319,8 @@ const RoutingMapLayer = ({ routingData, getRouteColor }) => {
 };
 
 const NetworkMapPage = () => {
-    const { t } = useGlobalContext();
+    const { t, theme } = useGlobalContext();
+    const isGlobalDarkMode = theme === 'dark';
     const location = useLocation();
     const navigate = useNavigate();
     const cameFromFindRoutes = useRef(!!location.state?.routeToDisplay);
@@ -347,8 +348,13 @@ const NetworkMapPage = () => {
     const [routingLoading, setRoutingLoading] = useState(false);
     const [routingData, setRoutingData] = useState(null);
     const [routingError, setRoutingError] = useState(null);
-    const [isDarkMode, setIsDarkMode] = useState(false);
+    const [isDarkMode, setIsDarkMode] = useState(isGlobalDarkMode);
     const sourceSearchRef = useRef(null);
+
+    // Sync local isDarkMode with global theme
+    useEffect(() => {
+        setIsDarkMode(isGlobalDarkMode);
+    }, [isGlobalDarkMode]);
 
     // Helper function to extract base route name
     const getBaseRouteName = (shapeId) => {
@@ -702,7 +708,7 @@ const NetworkMapPage = () => {
     };
 
     return (
-        <div className="pt-24 pb-0 min-h-screen bg-gray-50 flex flex-col font-sans">
+        <div className={`pt-24 pb-0 min-h-screen ${isDarkMode ? 'bg-slate-950 text-white' : 'bg-gray-50 text-gray-900'} flex flex-col font-sans transition-colors duration-300`}>
             <style>{`
                 .leaflet-container {
                     font-family: 'Poppins', sans-serif;
@@ -732,11 +738,11 @@ const NetworkMapPage = () => {
 
             <div className="my-container flex-grow flex flex-col">
                 <div className="mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+                    <h1 className={`text-3xl font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'} mb-2 flex items-center gap-2`}>
                         <Map className="w-8 h-8 text-accent-orange" />
                         {t('mapTitle')}
                     </h1>
-                    <p className="text-gray-500">{t('mapSubtitle')}</p>
+                    <p className={isDarkMode ? 'text-gray-400' : 'text-gray-500'}>{t('mapSubtitle')}</p>
                 </div>
 
                 {/* Search Bar */}
@@ -754,7 +760,7 @@ const NetworkMapPage = () => {
                             }}
                             onFocus={() => searchQuery && setShowDropdown(true)}
                             placeholder="Search for stops or stations..."
-                            className="w-full pl-12 pr-12 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:border-accent-orange transition-colors text-gray-900 placeholder-gray-400 shadow-sm"
+                            className={`w-full pl-12 pr-12 py-4 ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-gray-200 text-gray-900'} border-2 rounded-2xl focus:outline-none focus:border-accent-orange transition-colors placeholder-gray-400 shadow-sm`}
                         />
                         {searchQuery && (
                             <button
@@ -768,12 +774,12 @@ const NetworkMapPage = () => {
 
                     {/* Search Results Dropdown */}
                     {showDropdown && filteredStops.length > 0 && (
-                        <div className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl max-h-80 overflow-y-auto">
+                        <div className={`absolute z-50 w-full mt-2 ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-gray-200'} border rounded-2xl shadow-xl max-h-80 overflow-y-auto`}>
                             {filteredStops.map((stop, index) => (
                                 <button
                                     key={index}
                                     onClick={() => handleStopSelect(stop)}
-                                    className="w-full px-4 py-3 text-left hover:bg-orange-50 transition-colors flex items-center gap-3 border-b border-gray-100 last:border-b-0"
+                                    className={`w-full px-4 py-3 text-left ${isDarkMode ? 'hover:bg-slate-800 border-slate-800' : 'hover:bg-orange-50 border-gray-100'} transition-colors flex items-center gap-3 border-b last:border-b-0`}
                                 >
                                     <MapPin className="w-4 h-4 text-accent-orange flex-shrink-0" />
                                     <div className="flex-grow">

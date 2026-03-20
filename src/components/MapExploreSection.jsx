@@ -70,18 +70,18 @@ const MapExploreSection = () => {
     };
 
     return (
-        <section className="py-20 bg-white my-container">
+        <section className="py-20 bg-transparent dark:bg-slate-950 my-container transition-colors duration-300">
             <div className="flex flex-col lg:flex-row items-center gap-12">
                 {/* Text Content */}
                 <div className="lg:w-1/2 text-left">
-                    <div className="inline-flex items-center space-x-2 px-3 py-1 bg-orange-50 rounded-full text-accent-orange text-sm font-semibold mb-6 border border-orange-100">
+                    <div className="inline-flex items-center space-x-2 px-3 py-1 bg-orange-50 dark:bg-orange-900/20 rounded-full text-accent-orange text-sm font-semibold mb-6 border border-orange-100 dark:border-orange-900/30">
                         <Map className="w-4 h-4" />
                         <span>{t('interactiveMap')}</span>
                     </div>
-                    <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                    <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight mb-6">
                         {t('exploreCityTitle')}
                     </h2>
-                    <p className="text-lg text-secondary-gray mb-8 leading-relaxed">
+                    <p className="text-lg text-secondary-gray dark:text-gray-400 mb-8 leading-relaxed">
                         {t('exploreCityDesc')}
                     </p>
 
@@ -90,14 +90,14 @@ const MapExploreSection = () => {
                             <button
                                 key={loc.id}
                                 onClick={() => handleStopClick(loc)}
-                                className="flex items-center space-x-3 p-3 rounded-xl bg-gray-50 border border-gray-100 hover:border-orange-200 transition-colors group cursor-pointer text-left"
+                                className="flex items-center space-x-3 p-3 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 hover:border-orange-200 dark:hover:border-orange-900/50 transition-colors group cursor-pointer text-left"
                             >
-                                <div className="p-2 bg-white rounded-lg text-gray-400 group-hover:text-accent-orange shadow-sm transition-colors">
+                                <div className="p-2 bg-white dark:bg-slate-800 rounded-lg text-gray-400 group-hover:text-accent-orange shadow-sm transition-colors">
                                     {loc.icon}
                                 </div>
                                 <div className="flex-grow">
-                                    <span className="font-medium text-gray-700 group-hover:text-gray-900 block">{loc.name}</span>
-                                    <span className="text-xs text-gray-500">{loc.type}</span>
+                                    <span className="font-medium text-gray-700 dark:text-gray-200 group-hover:text-gray-900 dark:group-hover:text-white block">{loc.name}</span>
+                                    <span className="text-xs text-gray-500 dark:text-gray-400">{loc.type}</span>
                                 </div>
                             </button>
                         ))}
@@ -105,7 +105,7 @@ const MapExploreSection = () => {
 
                     <button
                         onClick={handleOpenMap}
-                        className="px-8 py-4 bg-gray-900 text-white font-semibold rounded-xl shadow-lg hover:bg-black hover:scale-105 transition-all flex items-center space-x-2"
+                        className="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-semibold rounded-xl shadow-lg hover:bg-black dark:hover:bg-gray-200 hover:scale-105 transition-all flex items-center space-x-2"
                     >
                         <span>{t('openFullMap')}</span>
                         <ArrowRight className="w-5 h-5" />
@@ -117,7 +117,7 @@ const MapExploreSection = () => {
                     <div className="absolute -inset-4 bg-accent-orange/20 rounded-3xl blur-2xl -z-10"></div>
                     <button
                         onClick={handleOpenMap}
-                        className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-video bg-gray-100 group cursor-pointer w-full"
+                        className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 aspect-video bg-gray-100 dark:bg-slate-900 group cursor-pointer w-full"
                     >
                         {/* Placeholder Map Image - Using a gradient for now, replace with actual map image/component */}
                         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>

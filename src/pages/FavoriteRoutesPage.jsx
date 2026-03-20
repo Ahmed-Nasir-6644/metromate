@@ -76,11 +76,11 @@ const FavoriteRoutesPage = () => {
     }, []);
 
     return (
-        <div className="pt-24 pb-12 px-4 min-h-screen bg-gray-50">
+        <div className="pt-24 pb-12 px-4 min-h-screen bg-transparent dark:bg-slate-950 transition-colors duration-300">
             <div className="max-w-3xl mx-auto">
                 <div className="flex items-center justify-between mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900">{t('favoriteRoutes')}</h1>
-                    <span className="px-3 py-1 bg-orange-100 text-accent-orange rounded-full text-sm font-medium">
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('favoriteRoutes')}</h1>
+                    <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-accent-orange rounded-full text-sm font-medium">
                         {favorites.length} {t('favorites')}
                     </span>
                 </div>
@@ -93,8 +93,8 @@ const FavoriteRoutesPage = () => {
 
                 <div className="space-y-4">
                     {isLoading ? (
-                        <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-200">
-                            <p className="text-gray-500 font-medium">Loading favorite routes...</p>
+                        <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-gray-200 dark:border-slate-800">
+                            <p className="text-gray-500 dark:text-gray-400 font-medium">Loading favorite routes...</p>
                         </div>
                     ) : favorites.length > 0 ? (
                         favorites.map((favorite) => (
@@ -102,13 +102,13 @@ const FavoriteRoutesPage = () => {
                                 key={favorite._id}
                                 type="button"
                                 onClick={() => setSelectedFavorite(favorite)}
-                                className="w-full text-left bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow group"
+                                className="w-full text-left bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 hover:shadow-md transition-shadow group"
                             >
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                     <div className="flex-1 space-y-3">
                                         <div className="flex items-center gap-3">
                                             <Heart className="w-4 h-4 text-pink-500 fill-current" />
-                                            <p className="text-sm font-medium text-gray-600">{favorite.tripName || `${favorite.startingPoint} → ${favorite.destination}`}</p>
+                                            <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{favorite.tripName || `${favorite.startingPoint} → ${favorite.destination}`}</p>
                                         </div>
 
                                         <div className="flex items-center gap-3">
@@ -118,18 +118,18 @@ const FavoriteRoutesPage = () => {
                                                 <div className="w-2.5 h-2.5 rounded-full bg-accent-orange"></div>
                                             </div>
                                             <div className="flex-1 space-y-2">
-                                                <p className="font-medium text-gray-900">{favorite.startingPoint || '-'}</p>
-                                                <p className="font-medium text-gray-900">{favorite.destination || '-'}</p>
+                                                <p className="font-medium text-gray-900 dark:text-white">{favorite.startingPoint || '-'}</p>
+                                                <p className="font-medium text-gray-900 dark:text-white">{favorite.destination || '-'}</p>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center justify-between md:flex-col md:items-end md:justify-center gap-2 border-t md:border-t-0 md:border-l border-gray-100 pt-3 md:pt-0 md:pl-6 min-w-[140px]">
-                                        <div className="flex items-center gap-2 text-sm text-gray-500">
+                                    <div className="flex items-center justify-between md:flex-col md:items-end md:justify-center gap-2 border-t md:border-t-0 md:border-l border-gray-100 dark:border-slate-800 pt-3 md:pt-0 md:pl-6 min-w-[140px]">
+                                        <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                                             <Calendar className="w-4 h-4" />
                                             <span>{favorite.createdAt ? new Date(favorite.createdAt).toLocaleDateString() : '-'}</span>
                                         </div>
-                                        <div className="text-xs font-medium text-gray-500 bg-pink-50 px-2 py-1 rounded-md">
+                                        <div className="text-xs font-medium text-gray-500 dark:text-pink-400/80 bg-pink-50 dark:bg-pink-900/20 px-2 py-1 rounded-md">
                                             Tap to view details
                                         </div>
                                     </div>
@@ -137,19 +137,19 @@ const FavoriteRoutesPage = () => {
                             </button>
                         ))
                     ) : (
-                        <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-200">
-                            <MapPin className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                            <p className="text-gray-500 font-medium">{t('noFavorites')}</p>
+                        <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-gray-200 dark:border-slate-800">
+                            <MapPin className="w-12 h-12 text-gray-300 dark:text-slate-700 mx-auto mb-3" />
+                            <p className="text-gray-500 dark:text-gray-400 font-medium">{t('noFavorites')}</p>
                         </div>
                     )}
                 </div>
             </div>
 
             {selectedFavorite && (
-                <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4">
-                    <div className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-gray-100 max-h-[85vh] overflow-hidden flex flex-col">
-                        <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-                            <h2 className="text-xl font-bold text-gray-900">{selectedFavorite.tripName || t('favoriteRoutes')}</h2>
+                <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4 backdrop-blur-sm">
+                    <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-800 max-h-[85vh] overflow-hidden flex flex-col">
+                        <div className="sticky top-0 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 px-6 py-4 flex items-center justify-between">
+                            <h2 className="text-xl font-bold text-gray-900 dark:text-white">{selectedFavorite.tripName || t('favoriteRoutes')}</h2>
                             <button
                                 type="button"
                                 onClick={() => setSelectedFavorite(null)}
@@ -162,17 +162,17 @@ const FavoriteRoutesPage = () => {
                         <div className="p-6 space-y-5 overflow-y-auto min-h-0">
                             <div className="flex items-center gap-3">
                                 <Heart className="w-4 h-4 text-pink-500 fill-current" />
-                                <p className="text-sm font-medium text-gray-600">
+                                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                                     {selectedFavorite.startingPoint} → {selectedFavorite.destination}
                                 </p>
                             </div>
 
                             {busSequence.length > 0 && (
                                 <div>
-                                    <p className="text-sm font-semibold text-gray-700 mb-2">Bus Lines</p>
+                                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Bus Lines</p>
                                     <div className="flex flex-wrap gap-2">
                                         {busSequence.map((bus, index) => (
-                                            <span key={`${bus}-${index}`} className="px-3 py-1 rounded-full text-xs font-bold border border-gray-200 bg-gray-50 text-gray-700">
+                                            <span key={`${bus}-${index}`} className="px-3 py-1 rounded-full text-xs font-bold border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-gray-300">
                                                 {bus}
                                             </span>
                                         ))}
@@ -182,16 +182,16 @@ const FavoriteRoutesPage = () => {
 
                             {routeSegments.length > 0 && (
                                 <div>
-                                    <p className="text-sm font-semibold text-gray-700 mb-3">Route Segments</p>
+                                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Route Segments</p>
                                     <div className="space-y-3">
                                         {routeSegments.map((segment, index) => (
-                                            <div key={`${segment.routeName || 'segment'}-${index}`} className="p-3 border border-gray-200 rounded-xl bg-gray-50">
+                                            <div key={`${segment.routeName || 'segment'}-${index}`} className="p-3 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-800">
                                                 <div className="flex items-center gap-2 mb-2">
                                                     <Bus className="w-4 h-4 text-accent-orange" />
-                                                    <p className="text-sm font-bold text-gray-900">{segment.routeName || 'Route'}</p>
+                                                    <p className="text-sm font-bold text-gray-900 dark:text-white">{segment.routeName || 'Route'}</p>
                                                 </div>
-                                                <p className="text-sm text-gray-700">From: {segment.boardingStop || '-'}</p>
-                                                <p className="text-sm text-gray-700">To: {segment.alightingStop || '-'}</p>
+                                                <p className="text-sm text-gray-700 dark:text-gray-300">From: {segment.boardingStop || '-'}</p>
+                                                <p className="text-sm text-gray-700 dark:text-gray-300">To: {segment.alightingStop || '-'}</p>
                                             </div>
                                         ))}
                                     </div>

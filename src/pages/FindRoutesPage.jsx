@@ -630,22 +630,22 @@ const FindRoutesPage = () => {
 
 
     return (
-        <div className="pt-24 pb-16 min-h-screen bg-gray-50 overflow-x-hidden">
+        <div className="pt-24 pb-16 min-h-screen bg-transparent dark:bg-slate-950 transition-colors duration-300">
             <div className="my-container">
 
                 {/* Page Title */}
                 <div className="text-center mb-10">
-                    <h1 className="text-[2rem] md:text-[2.5vw] font-bold text-gray-900 mb-2">Find Routes</h1>
-                    <p className="text-secondary-gray text-lg">Discover the best way to get there</p>
+                    <h1 className="text-[2rem] md:text-[2.5vw] font-bold text-gray-900 dark:text-white mb-2">Find Routes</h1>
+                    <p className="text-secondary-gray dark:text-gray-400 text-lg">Discover the best way to get there</p>
                 </div>
 
                 {/* Search Card — original style */}
-                <div className="bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-gray-100 mb-10 max-w-4xl mx-auto">
-                    <div className="flex flex-col md:flex-row gap-4 items-end">
+                <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl p-6 md:p-10 border border-gray-100 dark:border-slate-800 mb-10 max-w-4xl mx-auto">
+                    <div className="flex flex-col md:flex-row gap-6 md:gap-4 items-end">
 
                         {/* FROM Input */}
                         <div className="flex-1 w-full relative">
-                            <label className="block text-sm font-medium text-gray-700 mb-1 ml-1">From</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 ml-1">From</label>
                             <div className="relative">
                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-accent-orange w-5 h-5 pointer-events-none" />
                                 <input
@@ -653,20 +653,20 @@ const FindRoutesPage = () => {
                                     value={fromQuery}
                                     onChange={e => { setFromQuery(e.target.value); setFromStop(null); setShowFromDropdown(true); }}
                                     onFocus={() => setShowFromDropdown(true)}
-                                    onBlur={() => setTimeout(() => setShowFromDropdown(false), 150)}
+                                    onBlur={() => setTimeout(() => setShowFromDropdown(false), 250)}
                                     placeholder="Starting Point"
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all"
+                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all text-gray-900 dark:text-white"
                                 />
                             </div>
                             {showFromDropdown && filteredFromStops.length > 0 && (
-                                <div className="absolute top-full left-0 right-0 z-30 bg-white border border-gray-200 rounded-xl shadow-xl mt-1 max-h-56 overflow-y-auto">
+                                <div className="absolute top-full left-0 right-0 z-[100] bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-2xl mt-1 max-h-64 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
                                     {filteredFromStops.map(stop => (
                                         <button
                                             key={stop.stop_id}
                                             onMouseDown={() => { setFromStop(stop); setFromQuery(stop.stop_name); setShowFromDropdown(false); }}
-                                            className="w-full text-left px-4 py-2.5 hover:bg-orange-50 flex items-center gap-2 text-sm"
+                                            className="w-full text-left px-5 py-3 hover:bg-orange-50 dark:hover:bg-slate-700 flex items-center gap-3 text-sm text-gray-800 dark:text-gray-200 border-b border-gray-50 dark:border-slate-700/50 last:border-0"
                                         >
-                                            <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                            <MapPin className="w-4 h-4 text-accent-orange shrink-0" />
                                             <span>{stop.stop_name}</span>
                                         </button>
                                     ))}
@@ -677,14 +677,14 @@ const FindRoutesPage = () => {
                         {/* Swap */}
                         <button
                             onClick={handleSwap}
-                            className="flex-shrink-0 p-3 rounded-xl bg-gray-100 hover:bg-orange-100 hover:text-accent-orange text-gray-500 transition-all mb-px hidden md:flex items-center justify-center"
+                            className="flex-shrink-0 p-3 rounded-xl bg-gray-100 dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-orange-900/30 hover:text-accent-orange text-gray-500 dark:text-gray-400 transition-all mb-px hidden md:flex items-center justify-center border border-gray-200 dark:border-slate-700"
                         >
                             <ArrowRightLeft className="w-5 h-5" />
                         </button>
 
                         {/* TO Input */}
                         <div className="flex-1 w-full relative">
-                            <label className="block text-sm font-medium text-gray-700 mb-1 ml-1">To</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 ml-1">To</label>
                             <div className="relative">
                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-accent-orange w-5 h-5 pointer-events-none" />
                                 <input
@@ -692,20 +692,20 @@ const FindRoutesPage = () => {
                                     value={toQuery}
                                     onChange={e => { setToQuery(e.target.value); setToStop(null); setShowToDropdown(true); }}
                                     onFocus={() => setShowToDropdown(true)}
-                                    onBlur={() => setTimeout(() => setShowToDropdown(false), 150)}
+                                    onBlur={() => setTimeout(() => setShowToDropdown(false), 250)}
                                     placeholder="Destination"
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all"
+                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all text-gray-900 dark:text-white"
                                 />
                             </div>
                             {showToDropdown && filteredToStops.length > 0 && (
-                                <div className="absolute top-full left-0 right-0 z-30 bg-white border border-gray-200 rounded-xl shadow-xl mt-1 max-h-56 overflow-y-auto">
+                                <div className="absolute top-full left-0 right-0 z-[100] bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-2xl mt-1 max-h-64 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
                                     {filteredToStops.map(stop => (
                                         <button
                                             key={stop.stop_id}
                                             onMouseDown={() => { setToStop(stop); setToQuery(stop.stop_name); setShowToDropdown(false); }}
-                                            className="w-full text-left px-4 py-2.5 hover:bg-orange-50 flex items-center gap-2 text-sm"
+                                            className="w-full text-left px-5 py-3 hover:bg-orange-50 dark:hover:bg-slate-700 flex items-center gap-3 text-sm text-gray-800 dark:text-gray-200 border-b border-gray-50 dark:border-slate-700/50 last:border-0"
                                         >
-                                            <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                            <MapPin className="w-4 h-4 text-accent-orange shrink-0" />
                                             <span>{stop.stop_name}</span>
                                         </button>
                                     ))}
@@ -718,7 +718,7 @@ const FindRoutesPage = () => {
                         <div className="flex w-full md:w-auto gap-2">
                             <button
                                 onClick={openVoiceModal}
-                                className="p-3.5 bg-white text-accent-orange font-bold rounded-xl shadow-lg border-2 border-accent-orange hover:bg-orange-50 hover:scale-105 transition-all duration-300 flex items-center justify-center"
+                                className="p-3.5 bg-white dark:bg-slate-800 text-accent-orange font-bold rounded-xl shadow-lg border-2 border-accent-orange hover:bg-orange-50 dark:hover:bg-orange-950/20 hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0"
                                 title="Voice Route Search"
                             >
                                 <Mic className="w-5 h-5" />
@@ -772,12 +772,12 @@ const FindRoutesPage = () => {
 
                     {/* Route Cards */}
                     {routes.length > 0 && !loading && (
-                        <div className="space-y-5">
+                        <div className="space-y-6">
 
                             {/* Sort tabs */}
-                            <div className="flex items-center gap-2 flex-wrap bg-white border border-gray-200 rounded-2xl px-4 py-3 shadow-sm">
+                            <div className="flex items-center gap-2 flex-wrap bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-md">
                                 <ArrowUpDown className="w-4 h-4 text-gray-400 shrink-0" />
-                                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide mr-1">Sort by</span>
+                                <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mr-1">Sort by</span>
                                 {SORT_TABS.map(({ key, label, Icon }) => (
                                     <button
                                         key={key}

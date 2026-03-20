@@ -106,9 +106,9 @@ const ChatWidget = () => {
 
             {/* Chat Window */}
             {isOpen && (
-                <div className="fixed bottom-6 right-6 w-96 h-[600px] bg-white rounded-2xl shadow-2xl flex flex-col z-[9999] border border-gray-200 animate-in slide-in-from-bottom-4 fade-in duration-300">
+                <div className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 w-full sm:w-96 h-[100dvh] sm:h-[600px] bg-white dark:bg-slate-900 sm:rounded-2xl shadow-2xl flex flex-col z-[9999] border-t sm:border border-gray-200 dark:border-slate-800 animate-in slide-in-from-bottom-4 fade-in duration-300">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-accent-orange to-orange-600 text-white p-4 rounded-t-2xl flex items-center justify-between">
+                    <div className="bg-gradient-to-r from-accent-orange to-orange-600 text-white p-4 sm:rounded-t-2xl flex items-center justify-between shrink-0">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
                                 <Bot className="w-6 h-6" />
@@ -120,17 +120,17 @@ const ChatWidget = () => {
                         </div>
                         <button
                             onClick={() => setIsOpen(false)}
-                            className="w-8 h-8 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
+                            className="w-10 h-10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
                             aria-label="Close chat"
                         >
-                            <X className="w-5 h-5" />
+                            <X className="w-6 h-6" />
                         </button>
                     </div>
 
                     {/* Messages Area */}
                     <div
                         ref={chatContainerRef}
-                        className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50"
+                        className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50 dark:bg-slate-950"
                         style={{ scrollBehavior: 'smooth' }}
                     >
                         {messages.map((message, index) => (
@@ -138,11 +138,11 @@ const ChatWidget = () => {
                                 key={index}
                                 className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2`}
                             >
-                                <div className={`flex gap-2 max-w-[80%] ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                                <div className={`flex gap-2 max-w-[85%] sm:max-w-[80%] ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                                     {/* Avatar */}
-                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${message.role === 'user'
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${message.role === 'user'
                                             ? 'bg-blue-500 text-white'
-                                            : 'bg-gray-300 text-gray-700'
+                                            : 'bg-gray-300 dark:bg-slate-700 text-gray-700 dark:text-gray-300'
                                         }`}>
                                         {message.role === 'user' ? (
                                             <User className="w-5 h-5" />
@@ -154,7 +154,7 @@ const ChatWidget = () => {
                                     {/* Message Bubble */}
                                     <div className={`rounded-2xl px-4 py-3 shadow-sm ${message.role === 'user'
                                             ? 'bg-accent-orange text-white rounded-tr-none'
-                                            : 'bg-white text-gray-800 rounded-tl-none border border-gray-200'
+                                            : 'bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 rounded-tl-none border border-gray-200 dark:border-slate-700'
                                         }`}>
                                         <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
                                             {message.content}
@@ -168,10 +168,10 @@ const ChatWidget = () => {
                         {isLoading && (
                             <div className="flex justify-start animate-in fade-in slide-in-from-bottom-2">
                                 <div className="flex gap-2 max-w-[80%]">
-                                    <div className="w-8 h-8 rounded-full bg-gray-300 text-gray-700 flex items-center justify-center flex-shrink-0">
+                                    <div className="w-8 h-8 rounded-full bg-gray-300 dark:bg-slate-700 text-gray-700 dark:text-gray-300 flex items-center justify-center shrink-0">
                                         <Bot className="w-5 h-5" />
                                     </div>
-                                    <div className="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm border border-gray-200">
+                                    <div className="bg-white dark:bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 shadow-sm border border-gray-200 dark:border-slate-700">
                                         <div className="flex gap-1 items-center">
                                             <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
                                             <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
@@ -187,7 +187,7 @@ const ChatWidget = () => {
                     </div>
 
                     {/* Input Area */}
-                    <div className="p-4 bg-white border-t border-gray-200 rounded-b-2xl">
+                    <div className="p-4 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 sm:rounded-b-2xl pb-safe">
                         <form onSubmit={handleSubmit} className="flex gap-2">
                             <input
                                 type="text"
@@ -196,12 +196,12 @@ const ChatWidget = () => {
                                 onKeyPress={handleKeyPress}
                                 disabled={isLoading}
                                 placeholder="Type your message..."
-                                className="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-accent-orange transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                                className="flex-1 px-4 py-3 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-200 dark:focus:ring-orange-900 focus:border-accent-orange transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm text-gray-900 dark:text-white"
                             />
                             <button
                                 type="submit"
                                 disabled={isLoading || !input.trim()}
-                                className="w-12 h-12 bg-accent-orange text-white rounded-xl hover:bg-orange-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 disabled:shadow-none"
+                                className="w-12 h-12 bg-accent-orange text-white rounded-xl hover:bg-orange-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 disabled:shadow-none shrink-0"
                                 aria-label="Send message"
                             >
                                 {isLoading ? (
@@ -217,6 +217,7 @@ const ChatWidget = () => {
                     </div>
                 </div>
             )}
+
         </>
     );
 };
