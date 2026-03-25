@@ -469,8 +469,10 @@ const FindRoutesPage = () => {
     ];
 
     // ---- Detail Modal - Updated for reference backend field names ----
-    const DetailModal = ({ route, onClose }) => {
+    const RouteDetailModal = ({ route, onClose }) => {
         if (!route) return null;
+        const routeIndex = routes.findIndex(r => r === route);
+        const isSelectedInMain = selectedRouteIndex === routeIndex;
         // Support both old and new field names for compatibility
         const segments = route.routeSegments || route.route_segments || [];
         const stops = route.routeStops || route.path_stops || [];
@@ -498,43 +500,43 @@ const FindRoutesPage = () => {
                 >
                     {/* Drag handle */}
                     <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 2px', flexShrink: 0 }}>
-                        <div style={{ width: 36, height: 4, borderRadius: 99, backgroundColor: '#e5e7eb' }} />
+                        <div style={{ width: 36, height: 4, borderRadius: 99, backgroundColor: theme === 'dark' ? '#334155' : '#e5e7eb' }} />
                     </div>
 
                     {/* Header */}
-                    <div style={{ padding: '8px 14px 10px', borderBottom: '1px solid #f3f4f6', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexShrink: 0, minWidth: 0 }}>
+                    <div style={{ padding: '8px 14px 10px', borderBottom: `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}`, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, flexShrink: 0, minWidth: 0 }}>
                         <div style={{ minWidth: 0, flex: 1 }}>
-                            <p style={{ fontSize: 9, fontWeight: 700, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 2px' }}>Route Details</p>
-                            <h3 style={{ fontSize: 13, fontWeight: 700, color: '#111827', margin: 0, wordBreak: 'break-word', lineHeight: '1.35', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                            <p style={{ fontSize: 9, fontWeight: 700, color: theme === 'dark' ? '#94a3b8' : '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.08em', margin: '0 0 2px' }}>Route Details</p>
+                            <h3 style={{ fontSize: 13, fontWeight: 700, color: theme === 'dark' ? '#f8fafc' : '#111827', margin: 0, wordBreak: 'break-word', lineHeight: '1.35', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                                 {fromStop?.stop_name || stops[0]?.stop_name || 'Start'} → {toStop?.stop_name || stops[stops.length - 1]?.stop_name || 'End'}
                             </h3>
                         </div>
-                        <button onClick={onClose} style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 9, border: '1px solid #e5e7eb', background: '#f9fafb', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <X size={15} color="#6b7280" />
+                        <button onClick={onClose} style={{ flexShrink: 0, width: 32, height: 32, borderRadius: 9, border: `1px solid ${theme === 'dark' ? '#334155' : '#e5e7eb'}`, background: theme === 'dark' ? '#1e293b' : '#f9fafb', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <X size={15} color={theme === 'dark' ? '#94a3b8' : '#6b7280'} />
                         </button>
                     </div>
 
                     {/* Stats — 2-column grid */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', borderBottom: '1px solid #f3f4f6', flexShrink: 0, width: '100%', boxSizing: 'border-box' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', borderBottom: `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}`, flexShrink: 0, width: '100%', boxSizing: 'border-box' }}>
                         {[
                             { Icon: Clock, label: 'Duration', value: formatTime(totalTime), color: '#f97316' },
                             { Icon: Repeat2, label: 'Transfers', value: totalTransfers, color: '#3b82f6' },
-                            { Icon: Bus, label: 'Stops', value: totalStops, color: '#6b7280' },
+                            { Icon: Bus, label: 'Stops', value: totalStops, color: theme === 'dark' ? '#94a3b8' : '#6b7280' },
                             { Icon: Banknote, label: 'Est. Fare', value: fareLabel, color: '#10b981' },
                         ].map(({ Icon, label, value, color }, idx) => (
                             <div key={label} style={{
                                 padding: '10px 8px',
                                 textAlign: 'center',
-                                borderRight: idx % 2 === 0 ? '1px solid #f3f4f6' : 'none',
-                                borderBottom: idx < 2 ? '1px solid #f3f4f6' : 'none',
+                                borderRight: idx % 2 === 0 ? `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}` : 'none',
+                                borderBottom: idx < 2 ? `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}` : 'none',
                                 minWidth: 0,
                                 boxSizing: 'border-box',
                             }}>
                                 <div style={{ width: 28, height: 28, borderRadius: 8, background: `${color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 4px' }}>
                                     <Icon size={14} color={color} />
                                 </div>
-                                <p style={{ fontSize: 9, color: '#9ca3af', margin: '0 0 2px', fontWeight: 500 }}>{label}</p>
-                                <p style={{ fontSize: 12, fontWeight: 700, color: '#111827', margin: 0 }}>{value}</p>
+                                <p style={{ fontSize: 9, color: theme === 'dark' ? '#64748b' : '#9ca3af', margin: '0 0 2px', fontWeight: 500 }}>{label}</p>
+                                <p style={{ fontSize: 12, fontWeight: 700, color: theme === 'dark' ? '#f1f5f9' : '#111827', margin: 0 }}>{value}</p>
                             </div>
                         ))}
                     </div>
@@ -608,7 +610,7 @@ const FindRoutesPage = () => {
                     </div>
 
                     {/* Footer — full width buttons stacked on mobile */}
-                    <div style={{ padding: '10px 14px', paddingBottom: 'max(14px, env(safe-area-inset-bottom, 14px))', borderTop: '1px solid #f3f4f6', display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, backgroundColor: '#fff', boxSizing: 'border-box' }}>
+                    <div style={{ padding: '10px 14px', paddingBottom: 'max(14px, env(safe-area-inset-bottom, 14px))', borderTop: `1px solid ${theme === 'dark' ? '#334155' : '#f3f4f6'}`, display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, backgroundColor: theme === 'dark' ? '#0f172a' : '#fff', boxSizing: 'border-box' }}>
                         <button
                             onClick={() => { onClose(); handleShowOnMap(route); }}
                             style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px 12px', borderRadius: 14, background: '#eff6ff', color: '#2563eb', fontWeight: 700, fontSize: 14, border: '1px solid #bfdbfe', cursor: 'pointer', boxSizing: 'border-box' }}
@@ -617,7 +619,7 @@ const FindRoutesPage = () => {
                         </button>
                         <button
                             onClick={onClose}
-                            style={{ width: '100%', padding: '13px 20px', borderRadius: 14, background: '#f3f4f6', color: '#374151', fontWeight: 600, fontSize: 14, border: 'none', cursor: 'pointer', boxSizing: 'border-box' }}
+                            style={{ width: '100%', padding: '13px 20px', borderRadius: 14, background: theme === 'dark' ? '#1e293b' : '#f3f4f6', color: theme === 'dark' ? '#94a3b8' : '#374151', fontWeight: 600, fontSize: 14, border: 'none', cursor: 'pointer', boxSizing: 'border-box' }}
                         >
                             Close
                         </button>
@@ -630,22 +632,22 @@ const FindRoutesPage = () => {
 
 
     return (
-        <div className="pt-24 pb-16 min-h-screen bg-gray-50 overflow-x-hidden">
+        <div className="pt-24 pb-16 min-h-screen bg-transparent dark:bg-slate-950 transition-colors duration-300">
             <div className="my-container">
 
                 {/* Page Title */}
                 <div className="text-center mb-10">
-                    <h1 className="text-[2rem] md:text-[2.5vw] font-bold text-gray-900 mb-2">Find Routes</h1>
-                    <p className="text-secondary-gray text-lg">Discover the best way to get there</p>
+                    <h1 className="text-[2rem] md:text-[2.5vw] font-bold text-gray-900 dark:text-white mb-2">Find Routes</h1>
+                    <p className="text-secondary-gray dark:text-gray-400 text-lg">Discover the best way to get there</p>
                 </div>
 
                 {/* Search Card — original style */}
-                <div className="bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-gray-100 mb-10 max-w-4xl mx-auto">
-                    <div className="flex flex-col md:flex-row gap-4 items-end">
+                <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl p-6 md:p-10 border border-gray-100 dark:border-slate-800 mb-10 max-w-4xl mx-auto">
+                    <div className="flex flex-col md:flex-row gap-6 md:gap-4 items-end">
 
                         {/* FROM Input */}
                         <div className="flex-1 w-full relative">
-                            <label className="block text-sm font-medium text-gray-700 mb-1 ml-1">From</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 ml-1">From</label>
                             <div className="relative">
                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-accent-orange w-5 h-5 pointer-events-none" />
                                 <input
@@ -653,20 +655,20 @@ const FindRoutesPage = () => {
                                     value={fromQuery}
                                     onChange={e => { setFromQuery(e.target.value); setFromStop(null); setShowFromDropdown(true); }}
                                     onFocus={() => setShowFromDropdown(true)}
-                                    onBlur={() => setTimeout(() => setShowFromDropdown(false), 150)}
+                                    onBlur={() => setTimeout(() => setShowFromDropdown(false), 250)}
                                     placeholder="Starting Point"
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all"
+                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all text-gray-900 dark:text-white"
                                 />
                             </div>
                             {showFromDropdown && filteredFromStops.length > 0 && (
-                                <div className="absolute top-full left-0 right-0 z-30 bg-white border border-gray-200 rounded-xl shadow-xl mt-1 max-h-56 overflow-y-auto">
+                                <div className="absolute top-full left-0 right-0 z-[100] bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-2xl mt-1 max-h-64 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
                                     {filteredFromStops.map(stop => (
                                         <button
                                             key={stop.stop_id}
                                             onMouseDown={() => { setFromStop(stop); setFromQuery(stop.stop_name); setShowFromDropdown(false); }}
-                                            className="w-full text-left px-4 py-2.5 hover:bg-orange-50 flex items-center gap-2 text-sm"
+                                            className="w-full text-left px-5 py-3 hover:bg-orange-50 dark:hover:bg-slate-700 flex items-center gap-3 text-sm text-gray-800 dark:text-gray-200 border-b border-gray-50 dark:border-slate-700/50 last:border-0"
                                         >
-                                            <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                            <MapPin className="w-4 h-4 text-accent-orange shrink-0" />
                                             <span>{stop.stop_name}</span>
                                         </button>
                                     ))}
@@ -677,14 +679,14 @@ const FindRoutesPage = () => {
                         {/* Swap */}
                         <button
                             onClick={handleSwap}
-                            className="flex-shrink-0 p-3 rounded-xl bg-gray-100 hover:bg-orange-100 hover:text-accent-orange text-gray-500 transition-all mb-px hidden md:flex items-center justify-center"
+                            className="flex-shrink-0 p-3 rounded-xl bg-gray-100 dark:bg-slate-800 hover:bg-orange-100 dark:hover:bg-orange-900/30 hover:text-accent-orange text-gray-500 dark:text-gray-400 transition-all mb-px hidden md:flex items-center justify-center border border-gray-200 dark:border-slate-700"
                         >
                             <ArrowRightLeft className="w-5 h-5" />
                         </button>
 
                         {/* TO Input */}
                         <div className="flex-1 w-full relative">
-                            <label className="block text-sm font-medium text-gray-700 mb-1 ml-1">To</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 ml-1">To</label>
                             <div className="relative">
                                 <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-accent-orange w-5 h-5 pointer-events-none" />
                                 <input
@@ -692,20 +694,20 @@ const FindRoutesPage = () => {
                                     value={toQuery}
                                     onChange={e => { setToQuery(e.target.value); setToStop(null); setShowToDropdown(true); }}
                                     onFocus={() => setShowToDropdown(true)}
-                                    onBlur={() => setTimeout(() => setShowToDropdown(false), 150)}
+                                    onBlur={() => setTimeout(() => setShowToDropdown(false), 250)}
                                     placeholder="Destination"
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all"
+                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-accent-orange/20 focus:border-accent-orange transition-all text-gray-900 dark:text-white"
                                 />
                             </div>
                             {showToDropdown && filteredToStops.length > 0 && (
-                                <div className="absolute top-full left-0 right-0 z-30 bg-white border border-gray-200 rounded-xl shadow-xl mt-1 max-h-56 overflow-y-auto">
+                                <div className="absolute top-full left-0 right-0 z-[100] bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl shadow-2xl mt-1 max-h-64 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
                                     {filteredToStops.map(stop => (
                                         <button
                                             key={stop.stop_id}
                                             onMouseDown={() => { setToStop(stop); setToQuery(stop.stop_name); setShowToDropdown(false); }}
-                                            className="w-full text-left px-4 py-2.5 hover:bg-orange-50 flex items-center gap-2 text-sm"
+                                            className="w-full text-left px-5 py-3 hover:bg-orange-50 dark:hover:bg-slate-700 flex items-center gap-3 text-sm text-gray-800 dark:text-gray-200 border-b border-gray-50 dark:border-slate-700/50 last:border-0"
                                         >
-                                            <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                                            <MapPin className="w-4 h-4 text-accent-orange shrink-0" />
                                             <span>{stop.stop_name}</span>
                                         </button>
                                     ))}
@@ -718,7 +720,7 @@ const FindRoutesPage = () => {
                         <div className="flex w-full md:w-auto gap-2">
                             <button
                                 onClick={openVoiceModal}
-                                className="p-3.5 bg-white text-accent-orange font-bold rounded-xl shadow-lg border-2 border-accent-orange hover:bg-orange-50 hover:scale-105 transition-all duration-300 flex items-center justify-center"
+                                className="p-3.5 bg-white dark:bg-slate-800 text-accent-orange font-bold rounded-xl shadow-lg border-2 border-accent-orange hover:bg-orange-50 dark:hover:bg-orange-950/20 hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0"
                                 title="Voice Route Search"
                             >
                                 <Mic className="w-5 h-5" />
@@ -772,12 +774,12 @@ const FindRoutesPage = () => {
 
                     {/* Route Cards */}
                     {routes.length > 0 && !loading && (
-                        <div className="space-y-5">
+                        <div className="space-y-6">
 
                             {/* Sort tabs */}
-                            <div className="flex items-center gap-2 flex-wrap bg-white border border-gray-200 rounded-2xl px-4 py-3 shadow-sm">
+                            <div className="flex items-center gap-2 flex-wrap bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-md">
                                 <ArrowUpDown className="w-4 h-4 text-gray-400 shrink-0" />
-                                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide mr-1">Sort by</span>
+                                <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mr-1">Sort by</span>
                                 {SORT_TABS.map(({ key, label, Icon }) => (
                                     <button
                                         key={key}
@@ -829,7 +831,7 @@ const FindRoutesPage = () => {
 
                                         <div className="p-6 md:p-7">
                                             {/* Top row */}
-                                            <div className="flex items-start justify-between gap-4 mb-5">
+                                            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
                                                 <div className="flex items-center gap-2 flex-wrap">
                                                     <span className={`text-xs font-bold px-3 py-1.5 rounded-full border ${colorClass}`}>{label}</span>
                                                     {isDirect && (
@@ -841,7 +843,7 @@ const FindRoutesPage = () => {
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="flex items-center gap-2 shrink-0">
+                                                <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-start sm:justify-end">
                                                     {/* Favourite button */}
                                                     <button
                                                         onClick={(e) => {

@@ -19,6 +19,24 @@ export const GlobalProvider = ({ children }) => {
     // Language State
     const [language, setLanguage] = useState('en');
 
+    // Theme State
+    const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+    // Update theme attribute on document element
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        localStorage.setItem('theme', theme);
+    }, [theme]);
+
+    const toggleTheme = () => {
+        setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    };
+
     // Feedback Mock
     const [feedbacks, setFeedbacks] = useState([]);
 
@@ -443,6 +461,8 @@ export const GlobalProvider = ({ children }) => {
             addHistoryItem,
             language,
             toggleLanguage,
+            theme,
+            toggleTheme,
             t,
             submitFeedback
         }}>

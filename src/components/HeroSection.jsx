@@ -11,14 +11,14 @@ const HeroSection = () => {
     };
 
     return (
-        <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center text-center pt-20 my-container bg-white">
-            <h1 className="text-[3rem] md:text-[5vw] font-bold text-gray-900 leading-tight max-w-4xl">
+        <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center text-center pt-20 my-container bg-transparent transition-colors duration-300">
+            <h1 className="text-[3rem] md:text-[5vw] font-bold text-gray-900 dark:text-white leading-tight max-w-4xl">
                 {t('welcomeTitle')}
             </h1>
-            <p className="text-xl md:text-2xl text-secondary-gray mt-4 max-w-2xl">
+            <p className="text-xl md:text-2xl text-secondary-gray dark:text-gray-400 mt-4 max-w-2xl">
                 {t('welcomeSubtitle')}
             </p>
-            <p className="text-gray-500 mt-2">
+            <p className="text-gray-500 dark:text-gray-500 mt-2">
                 {t('welcomeFeature')}
             </p>
 

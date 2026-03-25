@@ -10,13 +10,13 @@ const RouteSearchSection = () => {
     const { t } = useGlobalContext();
 
     return (
-        <section id="find-route" className="py-20 bg-gray-50 my-container">
-            <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-gray-100 text-center">
+        <section id="find-route" className="py-20 bg-transparent dark:bg-slate-950 my-container transition-colors duration-300">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl p-8 md:p-12 border border-gray-100 dark:border-slate-800 text-center">
                 <div className="max-w-3xl mx-auto">
-                    <h2 className="text-[2rem] md:text-[2.5vw] font-bold text-gray-900 mb-6">
+                    <h2 className="text-[2rem] md:text-[2.5vw] font-bold text-gray-900 dark:text-white mb-6">
                         {t('findBestRouteTitle') || 'Find Your Best Route'}
                     </h2>
-                    <p className="text-secondary-gray text-lg mb-10 leading-relaxed">
+                    <p className="text-secondary-gray dark:text-gray-400 text-lg mb-10 leading-relaxed">
                         {t('findBestRouteDesc') || 'Discover the most efficient connections across the MetroMate network. Enter your trip details to see optimized routes, travel times, and transfer points.'}
                     </p>
 
@@ -29,18 +29,18 @@ const RouteSearchSection = () => {
                     </button>
 
                     {/* Visual decoration */}
-                    <div className="mt-12 flex justify-center gap-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div className="mt-12 flex justify-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
                         <div className="flex flex-col items-center gap-2">
                             <Bus className="w-8 h-8 text-blue-500" />
-                            <span className="text-xs font-medium text-gray-500">Metro Bus</span>
+                            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Metro Bus</span>
                         </div>
                         <div className="flex flex-col items-center gap-2">
                             <TrendingUp className="w-8 h-8 text-green-500" />
-                            <span className="text-xs font-medium text-gray-500">Fastest Path</span>
+                            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Fastest Path</span>
                         </div>
                         <div className="flex flex-col items-center gap-2">
                             <Clock className="w-8 h-8 text-purple-500" />
-                            <span className="text-xs font-medium text-gray-500">Real-time</span>
+                            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Real-time</span>
                         </div>
                     </div>
                 </div>

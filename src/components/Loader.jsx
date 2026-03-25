@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 
 const Loader = () => {
     return (
-        <div className="fixed inset-0 flex flex-col items-center justify-center bg-white z-[100]">
+        <div className="fixed inset-0 flex flex-col items-center justify-center bg-white dark:bg-slate-950 z-[100] transition-colors duration-300">
             <div className="relative flex flex-col items-center">
                 {/* Logo/Icon Animation */}
                 <div className="w-20 h-20 bg-accent-orange rounded-full flex items-center justify-center text-white shadow-2xl animate-bounce mb-8">
@@ -13,10 +13,10 @@ const Loader = () => {
                 </div>
 
                 {/* Text Animation */}
-                <h1 className="text-4xl font-bold text-gray-900 tracking-tight animate-pulse">
+                <h1 className="text-4xl font-bold text-gray-900 dark:text-white tracking-tight animate-pulse">
                     MetroMate
                 </h1>
-                <p className="mt-4 text-secondary-gray font-medium">
+                <p className="mt-4 text-secondary-gray dark:text-gray-400 font-medium">
                     Your Journey, Simplified.
                 </p>
 

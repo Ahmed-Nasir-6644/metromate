@@ -13,12 +13,12 @@ const HowItWorksSection = () => {
     ];
 
     return (
-        <section id="how-it-works" className="py-20 bg-gray-50 my-container">
+        <section id="how-it-works" className="py-20 bg-transparent dark:bg-slate-950 my-container transition-colors duration-300">
             <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                     {t('howItWorksTitle')}
                 </h2>
-                <p className="text-secondary-gray max-w-2xl mx-auto text-lg">
+                <p className="text-secondary-gray dark:text-gray-400 max-w-2xl mx-auto text-lg">
                     {t('howItWorksDesc')}
                 </p>
             </div>
@@ -26,14 +26,14 @@ const HowItWorksSection = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 {steps.map((step, index) => (
                     <div key={index} className="flex flex-col items-center text-center group">
-                        <div className="w-20 h-20 rounded-full border-2 border-gray-200 flex items-center justify-center mb-6 group-hover:border-accent-orange group-hover:bg-accent-orange group-hover:text-white transition-all duration-300 bg-white shadow-sm group-hover:shadow-orange-500/30">
+                        <div className="w-20 h-20 rounded-full border-2 border-gray-200 dark:border-slate-800 flex items-center justify-center mb-6 group-hover:border-accent-orange group-hover:bg-accent-orange group-hover:text-white transition-all duration-300 bg-white dark:bg-slate-900 shadow-sm group-hover:shadow-orange-500/30">
                             {/* Render the icon component directly if it's a React element, or use it as a component */}
-                            {React.cloneElement(step.icon, { className: "w-8 h-8 text-gray-700 group-hover:text-white transition-colors duration-300" })}
+                            {React.cloneElement(step.icon, { className: "w-8 h-8 text-700 dark:text-gray-300 group-hover:text-white transition-colors duration-300" })}
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-accent-orange transition-colors duration-300">
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-accent-orange transition-colors duration-300">
                             {step.title}
                         </h3>
-                        <p className="text-secondary-gray leading-relaxed">
+                        <p className="text-secondary-gray dark:text-gray-400 leading-relaxed">
                             {step.description}
                         </p>
                     </div>

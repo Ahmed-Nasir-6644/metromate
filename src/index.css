@@ -1,14 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
-    --color-primary-bg: #FFFFFF;
-    --color-secondary-gray: #6B7280;
+    --color-primary-bg: var(--bg-main);
+    --color-secondary-gray: var(--text-secondary);
     --color-accent-orange: #F97316;
 
-    --color-text-main: #111827;
+    --color-text-main: var(--text-main);
     /* Darker gray for readability */
-    --color-text-secondary: #6B7280;
+    --color-text-secondary: var(--text-secondary);
 
     --font-poppins: 'Poppins', sans-serif;
 }
@@ -16,6 +18,26 @@
 :root {
     font-family: 'Poppins', sans-serif;
     color-scheme: light;
+    
+    /* Light Theme Variables */
+    --bg-main: #FFFFFF;
+    --bg-secondary: #F9FAF9; /* Reduced brightness for better contrast */
+    --bg-card: #FFFFFF;
+    --text-main: #111827;
+    --text-secondary: #6B7280;
+    --border-main: #E5E7EB;
+    --nav-bg: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+    --bg-main: #0F172A;
+    --bg-secondary: #1E293B;
+    --bg-card: #1E293B;
+    --text-main: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-main: #334155;
+    --nav-bg: rgba(15, 23, 42, 0.8);
 }
 
 html {
@@ -23,11 +45,12 @@ html {
 }
 
 body {
-    background-color: var(--color-primary-bg);
+    background-color: var(--bg-main);
     min-height: 100vh;
-    color: var(--color-text-main);
+    color: var(--text-main);
     margin: 0;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Global Utility Classes for the new theme */
@@ -44,9 +67,25 @@ body {
 }
 
 .text-secondary-gray {
-    color: var(--color-secondary-gray);
+    color: var(--text-secondary);
 }
 
 .my-container {
     @apply px-4 sm:px-6 lg:px-[3vw] w-full;
 }
+
+/* Base styles for cards and inputs to respect theme */
+.card-theme {
+    background-color: var(--bg-card);
+    border-color: var(--border-main);
+}
+
+.input-theme {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-main);
+    color: var(--text-main);
+}
+
+.input-theme::placeholder {
+    color: var(--text-secondary);
+}
