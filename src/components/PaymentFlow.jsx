@@ -30,13 +30,13 @@ const PAYMENT_METHODS = [
         shortLabel: 'EP',
         description: 'Pay via Easypaisa wallet',
         accentColor: '#22c55e',      // green-500
-        hoverBorder: 'hover:border-green-400',
-        hoverBg: 'hover:bg-green-50',
-        badgeBg: 'bg-green-100',
-        badgeText: 'text-green-700',
+        hoverBorder: 'hover:border-green-400 dark:hover:border-green-500',
+        hoverBg: 'hover:bg-green-50 dark:hover:bg-green-900/30',
+        badgeBg: 'bg-green-100 dark:bg-green-900/40',
+        badgeText: 'text-green-700 dark:text-green-400',
         selectedBorder: 'border-green-500',
-        selectedBg: 'bg-green-50',
-        selectedRing: 'ring-green-200',
+        selectedBg: 'bg-green-50 dark:bg-green-900/20',
+        selectedRing: 'ring-green-200 dark:ring-green-900/40',
     },
     {
         id: 'jazzcash',
@@ -44,13 +44,13 @@ const PAYMENT_METHODS = [
         shortLabel: 'JC',
         description: 'Pay via JazzCash wallet',
         accentColor: '#ef4444',      // red-500
-        hoverBorder: 'hover:border-red-400',
-        hoverBg: 'hover:bg-red-50',
-        badgeBg: 'bg-red-100',
-        badgeText: 'text-red-700',
+        hoverBorder: 'hover:border-red-400 dark:hover:border-red-500',
+        hoverBg: 'hover:bg-red-50 dark:hover:bg-red-900/30',
+        badgeBg: 'bg-red-100 dark:bg-red-900/40',
+        badgeText: 'text-red-700 dark:text-red-400',
         selectedBorder: 'border-red-500',
-        selectedBg: 'bg-red-50',
-        selectedRing: 'ring-red-200',
+        selectedBg: 'bg-red-50 dark:bg-red-900/20',
+        selectedRing: 'ring-red-200 dark:ring-red-900/40',
     },
     {
         id: 'pay_on_stop',
@@ -58,13 +58,13 @@ const PAYMENT_METHODS = [
         shortLabel: null,       // uses icon instead
         description: 'Pay cash at the bus stop',
         accentColor: '#6b7280',      // gray-500
-        hoverBorder: 'hover:border-gray-400',
-        hoverBg: 'hover:bg-gray-100',
-        badgeBg: 'bg-gray-100',
-        badgeText: 'text-gray-600',
-        selectedBorder: 'border-gray-500',
-        selectedBg: 'bg-gray-50',
-        selectedRing: 'ring-gray-200',
+        hoverBorder: 'hover:border-gray-400 dark:hover:border-gray-500',
+        hoverBg: 'hover:bg-gray-100 dark:hover:bg-slate-700',
+        badgeBg: 'bg-gray-100 dark:bg-slate-700',
+        badgeText: 'text-gray-600 dark:text-gray-300',
+        selectedBorder: 'border-gray-500 dark:border-gray-400',
+        selectedBg: 'bg-gray-50 dark:bg-slate-700/50',
+        selectedRing: 'ring-gray-200 dark:ring-gray-600/50',
     },
 ];
 
@@ -114,7 +114,7 @@ const MethodCard = ({ method, isSelected, onSelect, disabled }) => (
             'relative flex flex-col items-center gap-2 p-4 rounded-2xl border-2 transition-all duration-200 w-full focus:outline-none',
             isSelected
                 ? `${method.selectedBorder} ${method.selectedBg} ring-2 ${method.selectedRing} shadow-md`
-                : `border-gray-200 bg-white ${method.hoverBorder} ${method.hoverBg}`,
+                : `border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 ${method.hoverBorder} ${method.hoverBg}`,
             disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:scale-[1.02]',
         ].join(' ')}
     >
@@ -129,10 +129,10 @@ const MethodCard = ({ method, isSelected, onSelect, disabled }) => (
             )}
         </div>
 
-        <span className="text-sm font-bold text-gray-800 leading-tight text-center">
+        <span className="text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight text-center">
             {method.label}
         </span>
-        <span className="text-[11px] text-gray-400 leading-tight text-center">
+        <span className="text-[11px] text-gray-400 dark:text-gray-500 leading-tight text-center">
             {method.description}
         </span>
 
@@ -186,17 +186,16 @@ const QRDisplay = ({ booking, selectedMethod, onReset }) => {
             </div>
 
             {/* QR card */}
-            <div className="bg-white border-2 border-gray-100 rounded-2xl p-5 shadow-md flex flex-col items-center gap-3 w-full max-w-[260px]">
+            <div className="bg-white dark:bg-slate-800 border-2 border-gray-100 dark:border-slate-700 rounded-2xl p-5 shadow-md flex flex-col items-center gap-3 w-full max-w-[260px]">
                 {!imgError && payment?.qrCodeImage ? (
                     <img
                         src={payment.qrCodeImage}
                         alt="Payment QR code"
-                        className="w-44 h-44 rounded-xl"
-                        onError={() => setImgError(true)}
+                        className="w-44 h-44 rounded-xl object-contain bg-white p-2"
                     />
                 ) : (
                     /* Graceful fallback when QR is missing / fails to load */
-                    <div className="w-44 h-44 rounded-xl bg-gray-100 flex flex-col items-center justify-center gap-2 border border-dashed border-gray-300">
+                    <div className="w-44 h-44 rounded-xl bg-gray-100 dark:bg-slate-700 flex flex-col items-center justify-center gap-2 border border-dashed border-gray-300 dark:border-slate-600">
                         <AlertCircle className="w-8 h-8 text-gray-400" />
                         <p className="text-xs text-gray-400 text-center px-2">
                             QR unavailable.<br />Show ticket number at stop.
@@ -206,7 +205,7 @@ const QRDisplay = ({ booking, selectedMethod, onReset }) => {
 
                 {/* Amount & method */}
                 <div className="text-center">
-                    <p className="text-xl font-bold text-gray-900">{fare}</p>
+                    <p className="text-xl font-bold text-gray-900 dark:text-gray-100">{fare}</p>
                     <span
                         className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full mt-1 ${methodMeta?.badgeBg} ${methodMeta?.badgeText}`}
                     >
@@ -255,27 +254,27 @@ const PayOnStopDisplay = ({ booking, onReset }) => {
     const { ticketNumber, fare } = booking;
     return (
         <div className="flex flex-col items-center gap-4 py-2">
-            <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center">
-                <MapPin className="w-8 h-8 text-gray-500" />
+            <div className="w-16 h-16 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+                <MapPin className="w-8 h-8 text-gray-500 dark:text-gray-400" />
             </div>
             <div className="text-center space-y-1">
-                <p className="font-bold text-gray-900 text-lg">Pay at the Stop</p>
-                <p className="text-sm text-gray-500">
-                    Please have <span className="font-bold text-gray-800">{fare}</span> ready when boarding.
+                <p className="font-bold text-gray-900 dark:text-gray-100 text-lg">Pay at the Stop</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Please have <span className="font-bold text-gray-800 dark:text-gray-200">{fare}</span> ready when boarding.
                 </p>
             </div>
             {/* Ticket details */}
-            <div className="w-full max-w-[280px] bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-2 text-sm">
+            <div className="w-full max-w-[280px] bg-gray-50 dark:bg-slate-900/50 border border-gray-200 dark:border-slate-800 rounded-2xl p-4 space-y-2 text-sm">
                 <div className="flex justify-between items-center">
-                    <span className="text-gray-500">Ticket #</span>
-                    <span className="font-bold text-gray-800 font-mono">{ticketNumber}</span>
+                    <span className="text-gray-500 dark:text-gray-400">Ticket #</span>
+                    <span className="font-bold text-gray-800 dark:text-gray-200 font-mono">{ticketNumber}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                    <span className="text-gray-500">Method</span>
-                    <span className="font-semibold text-gray-700">Cash / Pay on Stop</span>
+                    <span className="text-gray-500 dark:text-gray-400">Method</span>
+                    <span className="font-semibold text-gray-700 dark:text-gray-300">Cash / Pay on Stop</span>
                 </div>
                 <div className="flex justify-between items-center">
-                    <span className="text-gray-500">Amount</span>
+                    <span className="text-gray-500 dark:text-gray-400">Amount</span>
                     <span className="font-bold text-accent-orange">{fare}</span>
                 </div>
             </div>
@@ -383,12 +382,12 @@ const PaymentFlow = ({ fare = 'N/A', routeData = null, fromStop = '', toStop = '
 
     // ── Render: Selector + Book button ──
     return (
-        <div className="bg-gray-50 rounded-2xl border border-gray-200 p-5 space-y-4">
+        <div className="bg-gray-50 dark:bg-slate-900/40 rounded-2xl border border-gray-200 dark:border-slate-800 p-5 space-y-4">
 
             {/* Section heading */}
             <div className="flex items-center gap-2">
                 <Wallet className="w-5 h-5 text-accent-orange" />
-                <h4 className="font-bold text-gray-900 text-sm">
+                <h4 className="font-bold text-gray-900 dark:text-gray-100 text-sm">
                     Pay Fare{fare !== 'N/A' && <span className="text-accent-orange ml-1">{fare}</span>}
                 </h4>
             </div>
@@ -430,8 +429,8 @@ const PaymentFlow = ({ fare = 'N/A', routeData = null, fromStop = '', toStop = '
                     className={[
                         'flex-1 flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-bold transition-all',
                         !selectedMethod || bookingState === 'loading'
-                            ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                            : 'bg-accent-orange text-white hover:bg-orange-600 hover:scale-[1.02] shadow-md shadow-orange-200',
+                            ? 'bg-gray-200 dark:bg-slate-800 text-gray-400 dark:text-gray-600 cursor-not-allowed'
+                            : 'bg-accent-orange text-white hover:bg-orange-600 hover:scale-[1.02] shadow-md shadow-orange-200 dark:shadow-none',
                     ].join(' ')}
                 >
                     {bookingState === 'loading' ? (

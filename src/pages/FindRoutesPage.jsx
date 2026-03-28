@@ -13,7 +13,7 @@ import { PYTHON_API_URL } from '../config/apiConfig';
 const FindRoutesPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const { t } = useGlobalContext();
+    const { t, theme } = useGlobalContext();
 
     const [allStops, setAllStops] = useState([]);
     const [fromQuery, setFromQuery] = useState('');
@@ -432,9 +432,9 @@ const FindRoutesPage = () => {
     };
 
     const getRouteLabel = (index) => {
-        if (index === 0) return { label: 'Recommended', colorClass: 'bg-green-100 text-green-700 border-green-200' };
-        if (index === 1) return { label: 'Alternative', colorClass: 'bg-blue-100 text-blue-700 border-blue-200' };
-        return { label: `Option ${index + 1}`, colorClass: 'bg-gray-100 text-gray-600 border-gray-200' };
+        if (index === 0) return { label: 'Recommended', colorClass: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800' };
+        if (index === 1) return { label: 'Alternative', colorClass: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800' };
+        return { label: `Option ${index + 1}`, colorClass: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700' };
     };
 
     const getTransportIcon = (routeName) => {
@@ -445,12 +445,12 @@ const FindRoutesPage = () => {
 
     const getSegmentAccent = (routeName) => {
         const n = (routeName || '').toLowerCase();
-        if (n.includes('red')) return { bg: 'bg-red-500', light: 'bg-red-50 text-red-700 border-red-200' };
-        if (n.includes('blue')) return { bg: 'bg-blue-500', light: 'bg-blue-50 text-blue-700 border-blue-200' };
-        if (n.includes('green')) return { bg: 'bg-green-500', light: 'bg-green-50 text-green-700 border-green-200' };
-        if (n.includes('orange')) return { bg: 'bg-orange-500', light: 'bg-orange-50 text-orange-700 border-orange-200' };
-        if (n.includes('metro')) return { bg: 'bg-purple-500', light: 'bg-purple-50 text-purple-700 border-purple-200' };
-        return { bg: 'bg-gray-400', light: 'bg-gray-50 text-gray-700 border-gray-200' };
+        if (n.includes('red')) return { bg: 'bg-red-500', light: 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 border-red-200 dark:border-red-900/30' };
+        if (n.includes('blue')) return { bg: 'bg-blue-500', light: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-900/30' };
+        if (n.includes('green')) return { bg: 'bg-green-500', light: 'bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border-green-200 dark:border-green-900/30' };
+        if (n.includes('orange')) return { bg: 'bg-orange-500', light: 'bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-400 border-orange-200 dark:border-orange-900/30' };
+        if (n.includes('metro')) return { bg: 'bg-purple-500', light: 'bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-900/30' };
+        return { bg: 'bg-gray-400', light: 'bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700' };
     };
 
     // Sort routes - updated to use new field names from reference backend
@@ -495,7 +495,7 @@ const FindRoutesPage = () => {
             >
                 {/* Sheet panel — bottom sheet on all screen sizes */}
                 <div
-                    style={{ backgroundColor: '#fff', borderRadius: '20px 20px 0 0', width: '100%', maxWidth: '680px', maxHeight: '92dvh', overflowY: 'hidden', overflowX: 'hidden', fontFamily: 'Poppins, sans-serif', boxShadow: '0 -8px 40px rgba(0,0,0,0.18)', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', minWidth: 0 }}
+                    style={{ backgroundColor: theme === 'dark' ? '#0f172a' : '#fff', borderRadius: '20px 20px 0 0', width: '100%', maxWidth: '680px', maxHeight: '92dvh', overflowY: 'hidden', overflowX: 'hidden', fontFamily: 'Poppins, sans-serif', boxShadow: theme === 'dark' ? '0 -8px 40px rgba(0,0,0,0.6)' : '0 -8px 40px rgba(0,0,0,0.18)', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', minWidth: 0 }}
                     onClick={e => e.stopPropagation()}
                 >
                     {/* Drag handle */}
@@ -558,28 +558,28 @@ const FindRoutesPage = () => {
                                 <div key={si} style={{ marginBottom: si < segments.length - 1 ? 18 : 0 }}>
                                     {/* Segment header */}
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, minWidth: 0 }}>
-                                        <div style={{ width: 30, height: 30, borderRadius: 9, background: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                            <TransIcon size={14} color="#374151" />
+                                        <div style={{ width: 30, height: 30, borderRadius: 9, background: theme === 'dark' ? '#334155' : '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                            <TransIcon size={14} color={theme === 'dark' ? '#cbd5e1' : '#374151'} />
                                         </div>
                                         <div style={{ flex: 1, minWidth: 0 }}>
-                                            <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: '#111827', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{routeName || 'Route'}</p>
-                                            <p style={{ margin: 0, fontSize: 10, color: '#9ca3af' }}>{segStops.length} stops on this segment</p>
+                                            <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: theme === 'dark' ? '#f1f5f9' : '#111827', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{routeName || 'Route'}</p>
+                                            <p style={{ margin: 0, fontSize: 10, color: theme === 'dark' ? '#94a3b8' : '#9ca3af' }}>{segStops.length} stops on this segment</p>
                                         </div>
                                         {si < segments.length - 1 && (
-                                            <span style={{ flexShrink: 0, fontSize: 9, fontWeight: 700, padding: '3px 7px', borderRadius: 99, background: '#fef3c7', color: '#d97706', border: '1px solid #fde68a' }}>Transfer</span>
+                                            <span style={{ flexShrink: 0, fontSize: 9, fontWeight: 700, padding: '3px 7px', borderRadius: 99, background: theme === 'dark' ? '#422006' : '#fef3c7', color: theme === 'dark' ? '#fbbf24' : '#d97706', border: '1px solid ' + (theme === 'dark' ? '#78350f' : '#fde68a') }}>Transfer</span>
                                         )}
                                     </div>
 
                                     {/* Stop list */}
                                     {segStops.length > 0 && (
-                                        <div style={{ paddingLeft: 14, borderLeft: '2px solid #e5e7eb' }}>
+                                        <div style={{ paddingLeft: 14, borderLeft: '2px solid ' + (theme === 'dark' ? '#334155' : '#e5e7eb') }}>
                                             {segStops.map((stop, i) => {
                                                 const isFirst = i === 0;
                                                 const isLast = i === segStops.length - 1;
                                                 return (
                                                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: i < segStops.length - 1 ? 9 : 0 }}>
-                                                        <div style={{ width: 9, height: 9, borderRadius: '50%', background: isFirst ? '#22c55e' : isLast ? '#ef4444' : '#d1d5db', border: '2px solid #fff', outline: `2px solid ${isFirst ? '#22c55e' : isLast ? '#ef4444' : '#d1d5db'}`, flexShrink: 0, marginLeft: -5 }} />
-                                                        <span style={{ fontSize: 12, color: isFirst || isLast ? '#111827' : '#6b7280', fontWeight: isFirst || isLast ? 600 : 400, lineHeight: 1.4, wordBreak: 'break-word', whiteSpace: 'normal', flex: 1, minWidth: 0 }}>
+                                                        <div style={{ width: 9, height: 9, borderRadius: '50%', background: isFirst ? '#22c55e' : isLast ? '#ef4444' : (theme === 'dark' ? '#475569' : '#d1d5db'), border: '2px solid ' + (theme === 'dark' ? '#0f172a' : '#fff'), outline: `2px solid ${isFirst ? '#22c55e' : isLast ? '#ef4444' : (theme === 'dark' ? '#475569' : '#d1d5db')}`, flexShrink: 0, marginLeft: -5 }} />
+                                                        <span style={{ fontSize: 12, color: isFirst || isLast ? (theme === 'dark' ? '#f8fafc' : '#111827') : (theme === 'dark' ? '#94a3b8' : '#6b7280'), fontWeight: isFirst || isLast ? 600 : 400, lineHeight: 1.4, wordBreak: 'break-word', whiteSpace: 'normal', flex: 1, minWidth: 0 }}>
                                                             {stop.stop_name || stop}
                                                         </span>
                                                     </div>
@@ -591,14 +591,14 @@ const FindRoutesPage = () => {
                             );
                         }) : (
                             stops.length > 0 && (
-                                <div style={{ paddingLeft: 14, borderLeft: '2px solid #e5e7eb' }}>
+                                <div style={{ paddingLeft: 14, borderLeft: '2px solid ' + (theme === 'dark' ? '#334155' : '#e5e7eb') }}>
                                     {stops.map((stop, i) => {
                                         const isFirst = i === 0;
                                         const isLast = i === stops.length - 1;
                                         return (
                                             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: i < stops.length - 1 ? 9 : 0 }}>
-                                                <div style={{ width: 9, height: 9, borderRadius: '50%', background: isFirst ? '#22c55e' : isLast ? '#ef4444' : '#d1d5db', border: '2px solid #fff', outline: `2px solid ${isFirst ? '#22c55e' : isLast ? '#ef4444' : '#d1d5db'}`, flexShrink: 0, marginLeft: -5 }} />
-                                                <span style={{ fontSize: 12, color: isFirst || isLast ? '#111827' : '#6b7280', fontWeight: isFirst || isLast ? 600 : 400, lineHeight: 1.4, wordBreak: 'break-word', whiteSpace: 'normal', flex: 1, minWidth: 0 }}>
+                                                <div style={{ width: 9, height: 9, borderRadius: '50%', background: isFirst ? '#22c55e' : isLast ? '#ef4444' : (theme === 'dark' ? '#475569' : '#d1d5db'), border: '2px solid ' + (theme === 'dark' ? '#0f172a' : '#fff'), outline: `2px solid ${isFirst ? '#22c55e' : isLast ? '#ef4444' : (theme === 'dark' ? '#475569' : '#d1d5db')}`, flexShrink: 0, marginLeft: -5 }} />
+                                                <span style={{ fontSize: 12, color: isFirst || isLast ? (theme === 'dark' ? '#f8fafc' : '#111827') : (theme === 'dark' ? '#94a3b8' : '#6b7280'), fontWeight: isFirst || isLast ? 600 : 400, lineHeight: 1.4, wordBreak: 'break-word', whiteSpace: 'normal', flex: 1, minWidth: 0 }}>
                                                     {stop.stop_name || stop}
                                                 </span>
                                             </div>
@@ -751,12 +751,12 @@ const FindRoutesPage = () => {
                     {loading && (
                         <div className="space-y-4">
                             {[1, 2].map(i => (
-                                <div key={i} className="bg-white rounded-2xl border border-gray-100 p-6 animate-pulse">
-                                    <div className="h-5 bg-gray-200 rounded w-1/3 mb-3"></div>
-                                    <div className="h-4 bg-gray-100 rounded w-1/2 mb-4"></div>
+                                <div key={i} className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-6 animate-pulse">
+                                    <div className="h-5 bg-gray-200 dark:bg-slate-700 rounded w-1/3 mb-3"></div>
+                                    <div className="h-4 bg-gray-100 dark:bg-slate-800 rounded w-1/2 mb-4"></div>
                                     <div className="flex gap-2">
-                                        <div className="h-6 bg-gray-200 rounded w-20"></div>
-                                        <div className="h-6 bg-gray-200 rounded w-20"></div>
+                                        <div className="h-6 bg-gray-200 dark:bg-slate-700 rounded w-20"></div>
+                                        <div className="h-6 bg-gray-200 dark:bg-slate-700 rounded w-20"></div>
                                     </div>
                                 </div>
                             ))}
@@ -786,7 +786,7 @@ const FindRoutesPage = () => {
                                         onClick={() => setSortBy(key)}
                                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${sortBy === key
                                             ? 'bg-accent-orange text-white border-accent-orange shadow-sm'
-                                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-accent-orange hover:text-accent-orange'
+                                            : 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-accent-orange hover:text-accent-orange dark:hover:border-accent-orange'
                                             }`}
                                     >
                                         <Icon className="w-3.5 h-3.5" />
@@ -821,9 +821,9 @@ const FindRoutesPage = () => {
                                     <div
                                         key={index}
                                         onClick={() => setModalRoute(route)}
-                                        className={`bg-white rounded-2xl overflow-hidden border-2 transition-all duration-200 cursor-pointer hover:shadow-xl ${isSelected
-                                            ? 'border-accent-orange shadow-xl shadow-orange-100'
-                                            : 'border-gray-100 shadow-sm hover:border-gray-200'
+                                        className={`bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border-2 transition-all duration-200 cursor-pointer hover:shadow-xl ${isSelected
+                                            ? 'border-accent-orange shadow-xl shadow-orange-100 dark:shadow-orange-900/20'
+                                            : 'border-gray-100 dark:border-slate-800 shadow-sm hover:border-gray-200 dark:hover:border-slate-700'
                                             }`}
                                     >
                                         {/* Top accent bar */}
@@ -835,10 +835,10 @@ const FindRoutesPage = () => {
                                                 <div className="flex items-center gap-2 flex-wrap">
                                                     <span className={`text-xs font-bold px-3 py-1.5 rounded-full border ${colorClass}`}>{label}</span>
                                                     {isDirect && (
-                                                        <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-green-50 text-green-700 border border-green-200">Direct</span>
+                                                        <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-900/40">Direct</span>
                                                     )}
                                                     {isSelected && (
-                                                        <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-orange-100 text-accent-orange border border-orange-200 flex items-center gap-1">
+                                                        <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/40 text-accent-orange border border-orange-200 dark:border-orange-800 flex items-center gap-1">
                                                             <CheckCircle2 className="w-3 h-3" /> Selected
                                                         </span>
                                                     )}
@@ -853,8 +853,8 @@ const FindRoutesPage = () => {
                                                         disabled={isSavingFavorite}
                                                         className={`p-2 rounded-full transition-all ${
                                                             isFavorite
-                                                                ? 'bg-pink-50 text-pink-600 hover:bg-pink-100 hover:scale-110'
-                                                                : 'bg-gray-100 text-gray-500 hover:bg-gray-200 hover:scale-110'
+                                                                ? 'bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 hover:bg-pink-100 dark:hover:bg-pink-900/40 hover:scale-110'
+                                                                : 'bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-slate-700 hover:scale-110'
                                                         } disabled:opacity-50 disabled:cursor-not-allowed`}
                                                         title={isFavorite ? 'Remove from favourites' : 'Add to favourites'}
                                                     >
@@ -896,7 +896,7 @@ const FindRoutesPage = () => {
 
                                                     <button
                                                         onClick={(e) => { e.stopPropagation(); handleShowOnMap(route); }}
-                                                        className="flex items-center gap-1.5 px-3 py-2 bg-blue-50 text-blue-600 font-semibold rounded-xl hover:bg-blue-100 transition-colors text-xs border border-blue-100"
+                                                        className="flex items-center gap-1.5 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold rounded-xl hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors text-xs border border-blue-100 dark:border-blue-900/30"
                                                     >
                                                         <Map className="w-3.5 h-3.5" />View Map
                                                     </button>
@@ -904,7 +904,7 @@ const FindRoutesPage = () => {
                                                         onClick={(e) => { e.stopPropagation(); setSelectedRouteIndex(isSelected ? null : index); }}
                                                         className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors border ${isSelected
                                                             ? 'bg-accent-orange text-white border-accent-orange'
-                                                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-accent-orange hover:text-accent-orange'
+                                                            : 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-accent-orange hover:text-accent-orange dark:hover:border-accent-orange'
                                                             }`}
                                                     >
                                                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -916,28 +916,28 @@ const FindRoutesPage = () => {
                                             {/* Stats row - updated to use new field names */}
                                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
                                                 {[
-                                                    { Icon: Clock, label: 'Duration', value: formatTime(totalTime), iconBg: 'bg-orange-50', iconColor: 'text-accent-orange' },
-                                                    { Icon: Repeat2, label: 'Transfers', value: totalTransfers, iconBg: 'bg-blue-50', iconColor: 'text-blue-500' },
-                                                    { Icon: Bus, label: 'Stops', value: totalStops, iconBg: 'bg-gray-100', iconColor: 'text-gray-500' },
-                                                    { Icon: Banknote, label: 'Est. Fare', value: fareLabel, iconBg: 'bg-green-50', iconColor: 'text-green-600' },
+                                                    { Icon: Clock, label: 'Duration', value: formatTime(totalTime), iconBg: 'bg-orange-50 dark:bg-orange-950/40', iconColor: 'text-accent-orange' },
+                                                    { Icon: Repeat2, label: 'Transfers', value: totalTransfers, iconBg: 'bg-blue-50 dark:bg-blue-950/40', iconColor: 'text-blue-500 dark:text-blue-400' },
+                                                    { Icon: Bus, label: 'Stops', value: totalStops, iconBg: 'bg-gray-100 dark:bg-slate-800', iconColor: 'text-gray-500 dark:text-gray-400' },
+                                                    { Icon: Banknote, label: 'Est. Fare', value: fareLabel, iconBg: 'bg-green-50 dark:bg-green-950/40', iconColor: 'text-green-600 dark:text-green-400' },
                                                 ].map(({ Icon, label, value, iconBg, iconColor }) => (
-                                                    <div key={label} className={`flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100`}>
-                                                        <div className={`w-9 h-9 rounded-xl ${iconBg} flex items-center justify-center shrink-0`}>
+                                                    <div key={label} className={`flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-slate-800/50 border border-gray-100 dark:border-slate-800`}>
+                                                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${iconBg}`}>
                                                             <Icon className={`w-4 h-4 ${iconColor}`} />
                                                         </div>
                                                         <div>
                                                             <p className="text-xs text-gray-400 leading-none mb-1">{label}</p>
-                                                            <p className="text-sm font-bold text-gray-800 leading-none">{value}</p>
+                                                            <p className="text-sm font-bold text-gray-800 dark:text-gray-100 leading-none">{value}</p>
                                                         </div>
                                                     </div>
                                                 ))}
                                             </div>
 
                                             {/* Journey flow strip - updated to use new field names */}
-                                            <div className="bg-gray-50 rounded-xl p-3.5 border border-gray-100 flex items-center flex-wrap gap-2">
+                                            <div className="bg-gray-50 dark:bg-slate-800/50 rounded-xl p-3.5 border border-gray-100 dark:border-slate-800 flex items-center flex-wrap gap-2">
                                                 <div className="flex items-center gap-1.5 min-w-0">
                                                     <div className="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0" />
-                                                    <span className="text-xs font-semibold text-gray-700 truncate max-w-[90px] sm:max-w-[140px]">
+                                                    <span className="text-xs font-semibold text-gray-700 dark:text-gray-200 truncate max-w-[90px] sm:max-w-[140px]">
                                                         {fromStop?.stop_name || stops[0]?.stop_name || 'Start'}
                                                     </span>
                                                 </div>
@@ -954,14 +954,14 @@ const FindRoutesPage = () => {
                                                                 {seg.stops?.length > 0 && <span className="opacity-60 font-normal">· {seg.stops.length} stops</span>}
                                                             </div>
                                                             {i < segments.length - 1 && (
-                                                                <span className="text-xs text-gray-500 font-medium px-1 shrink-0">transfer</span>
+                                                                <span className="text-xs text-gray-500 dark:text-gray-400 font-medium px-1 shrink-0">transfer</span>
                                                             )}
                                                         </React.Fragment>
                                                     );
                                                 }) : (
                                                     <React.Fragment>
                                                         <ArrowRight className="w-3 h-3 text-gray-400 shrink-0" />
-                                                        <span className="text-xs text-gray-500 italic">Direct</span>
+                                                        <span className="text-xs text-gray-500 dark:text-gray-400 italic">Direct</span>
                                                     </React.Fragment>
                                                 )}
                                                 <ArrowRight className="w-3 h-3 text-gray-400 shrink-0" />
@@ -1024,7 +1024,7 @@ const FindRoutesPage = () => {
                     )}
                 </div>
             </div>
-            {modalRoute && <DetailModal route={modalRoute} onClose={() => setModalRoute(null)} />}
+            {modalRoute && <RouteDetailModal route={modalRoute} onClose={() => setModalRoute(null)} />}
 
             {/* ---- Voice Route Search Modal ---- */}
             <VoiceSearchModal
