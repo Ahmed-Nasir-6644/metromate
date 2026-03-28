@@ -107,7 +107,7 @@ const FitBoundsController = ({ positions }) => {
 };
 
 // Extracted component so useMemo stabilises allPositions and FitBoundsController only fires once
-const RoutingMapLayer = ({ routingData, getRouteColor }) => {
+const RoutingMapLayer = ({ routingData, getRouteColor, isDarkMode }) => {
     const segments = routingData.routeSegments || routingData.route_segments || [];
 
     const allPositions = useMemo(() =>
@@ -267,12 +267,12 @@ const RoutingMapLayer = ({ routingData, getRouteColor }) => {
                     }}
                 >
                     <Popup className="custom-popup">
-                        <div className="text-center">
-                            <div className="text-xs font-bold text-amber-600 uppercase mb-1">
+                        <div className="text-center p-1">
+                            <div className="text-xs font-bold text-amber-500 uppercase mb-1 tracking-wider">
                                 🔄 Transfer Stop
                             </div>
-                            <div className="text-sm font-semibold">{pt.name}</div>
-                            <div className="text-xs text-gray-500 mt-1">
+                            <div className={`text-sm font-semibold mb-1 ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>{pt.name}</div>
+                            <div className={`text-[11px] ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                                 Board next bus here
                             </div>
                         </div>
@@ -291,9 +291,11 @@ const RoutingMapLayer = ({ routingData, getRouteColor }) => {
                     zIndexOffset={1000}
                 >
                     <Popup className="custom-popup" offset={[0, -10]}>
-                        <div className="font-bold text-center">
-                            <div className="text-xs text-green-600 uppercase mb-1">Start Journey</div>
-                            {startStop.stop_name || startStop.name || firstSeg.boardingStop || 'Start'}
+                        <div className="font-bold text-center p-1">
+                            <div className="text-[10px] text-green-500 uppercase tracking-widest mb-1.5">Start Journey</div>
+                            <div className={`text-sm ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>
+                                {startStop.stop_name || startStop.name || firstSeg.boardingStop || 'Start'}
+                            </div>
                         </div>
                     </Popup>
                 </Marker>
@@ -307,9 +309,11 @@ const RoutingMapLayer = ({ routingData, getRouteColor }) => {
                     zIndexOffset={1000}
                 >
                     <Popup className="custom-popup" offset={[0, -10]}>
-                        <div className="font-bold text-center">
-                            <div className="text-xs text-red-600 uppercase mb-1">Destination</div>
-                            {endStop.stop_name || endStop.name || lastSeg.alightingStop || 'End'}
+                        <div className="font-bold text-center p-1">
+                            <div className="text-[10px] text-red-500 uppercase tracking-widest mb-1.5">Destination</div>
+                            <div className={`text-sm ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>
+                                {endStop.stop_name || endStop.name || lastSeg.alightingStop || 'End'}
+                            </div>
                         </div>
                     </Popup>
                 </Marker>
@@ -694,9 +698,7 @@ const NetworkMapPage = () => {
             const stopName = feature.properties.stop_name;
 
             const popupContent = `
-                <div style="font-family:'Poppins',sans-serif; padding:4px">
-                    <div style="font-weight:700; color:#111827; font-size:14px; line-height:1.4">${stopName}</div>
-                </div>
+                <div class="geojson-stop-name">${stopName}</div>
             `;
 
             layer.bindPopup(popupContent, {
@@ -719,20 +721,55 @@ const NetworkMapPage = () => {
                     box-shadow: none !important;
                     font-weight: 900;
                     font-size: 14px;
-                    text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff;
+                    text-shadow: 2px 2px 0 ${isDarkMode ? '#0f172a' : '#fff'}, -2px -2px 0 ${isDarkMode ? '#0f172a' : '#fff'}, 2px -2px 0 ${isDarkMode ? '#0f172a' : '#fff'}, -2px 2px 0 ${isDarkMode ? '#0f172a' : '#fff'};
+                    color: ${isDarkMode ? '#e2e8f0' : '#1e293b'};
                 }
                 .hide-labels .route-label {
                     display: none !important;
                 }
-                .leaflet-popup-content-wrapper {
-                    border-radius: 12px;
+                
+                /* Premium Popups */
+                .custom-popup .leaflet-popup-content-wrapper {
+                    border-radius: 16px;
+                    background: ${isDarkMode ? '#1e293b' : '#ffffff'};
+                    color: ${isDarkMode ? '#f8fafc' : '#111827'};
+                    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, ${isDarkMode ? '0.5' : '0.12'}), 0 8px 10px -6px rgba(0, 0, 0, ${isDarkMode ? '0.3' : '0.04'});
+                    border: 1px solid ${isDarkMode ? '#334155' : '#f3f4f6'};
+                    padding: 2px;
+                }
+                .custom-popup .leaflet-popup-tip {
+                    background: ${isDarkMode ? '#1e293b' : '#ffffff'};
+                    border-top: 1px solid ${isDarkMode ? '#334155' : '#f3f4f6'};
+                    border-left: 1px solid ${isDarkMode ? '#334155' : '#f3f4f6'};
+                }
+                .custom-popup .leaflet-popup-content {
+                    margin: 8px 12px;
                     font-family: 'Poppins', sans-serif;
                 }
-                .leaflet-popup-content {
-                    margin: 10px 14px;
+                .geojson-stop-name {
+                    font-weight: 700;
+                    font-size: 14px;
+                    color: ${isDarkMode ? '#f1f5f9' : '#111827'};
+                    line-height: 1.4;
+                    text-align: center;
+                    padding: 2px;
                 }
-                .custom-popup .leaflet-popup-content-wrapper {
-                    padding: 0;
+
+                /* Premium Tooltips */
+                .leaflet-tooltip {
+                    background: ${isDarkMode ? '#1e293b' : '#ffffff'};
+                    color: ${isDarkMode ? '#f8fafc' : '#1e293b'};
+                    border: 1px solid ${isDarkMode ? '#334155' : '#e2e8f0'};
+                    border-radius: 8px;
+                    font-family: 'Poppins', sans-serif;
+                    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+                    padding: 6px 10px;
+                }
+                .leaflet-tooltip-top:before {
+                    border-top-color: ${isDarkMode ? '#334155' : '#e2e8f0'};
+                }
+                .leaflet-tooltip-bottom:before {
+                    border-bottom-color: ${isDarkMode ? '#334155' : '#e2e8f0'};
                 }
             `}</style>
 
@@ -783,8 +820,8 @@ const NetworkMapPage = () => {
                                 >
                                     <MapPin className="w-4 h-4 text-accent-orange flex-shrink-0" />
                                     <div className="flex-grow">
-                                        <p className="font-medium text-gray-900">{stop.name}</p>
-                                        <p className="text-xs text-gray-500">
+                                        <p className={`font-medium ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>{stop.name}</p>
+                                        <p className={`text-xs ${isDarkMode ? 'text-slate-400' : 'text-gray-500'}`}>
                                             {stop.lat.toFixed(4)}, {stop.lng.toFixed(4)}
                                         </p>
                                     </div>
@@ -795,8 +832,8 @@ const NetworkMapPage = () => {
 
                     {/* No Results Message */}
                     {showDropdown && searchQuery && filteredStops.length === 0 && (
-                        <div className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl p-4 text-center">
-                            <p className="text-gray-500">No stops found matching "{searchQuery}"</p>
+                        <div className={`absolute z-50 w-full mt-2 ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-gray-200'} border rounded-2xl shadow-xl p-4 text-center`}>
+                            <p className={isDarkMode ? 'text-slate-400' : 'text-gray-500'}>No stops found matching "{searchQuery}"</p>
                         </div>
                     )}
                 </div>
@@ -812,7 +849,7 @@ const NetworkMapPage = () => {
                     
                     return (
                     <div className="mb-6 w-full max-w-[1600px] mx-auto">
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 md:p-6">
+                        <div className={`rounded-2xl shadow-sm border p-4 md:p-6 ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-gray-200'}`}>
 
                             {/* Row 1: Header */}
                             <div className="flex items-start gap-3 mb-4">
@@ -820,18 +857,18 @@ const NetworkMapPage = () => {
                                     <RouteIcon className="w-5 h-5 text-accent-orange" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <h3 className="text-lg font-bold text-gray-900">Route Found!</h3>
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500 mt-0.5">
+                                    <h3 className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Route Found!</h3>
+                                    <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm mt-0.5 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                                         {totalDistance > 0 && (
                                             <>
                                                 <span>{typeof totalDistance === 'number' ? totalDistance.toFixed(2) : totalDistance} km</span>
-                                                <span className="text-gray-300">•</span>
+                                                <span className={isDarkMode ? 'text-slate-600' : 'text-gray-300'}>•</span>
                                             </>
                                         )}
                                         {totalTime > 0 && (
                                             <>
                                                 <span>{totalTime} min</span>
-                                                <span className="text-gray-300">•</span>
+                                                <span className={isDarkMode ? 'text-slate-600' : 'text-gray-300'}>•</span>
                                             </>
                                         )}
                                         {pathStops.length > 0 && (
@@ -842,8 +879,8 @@ const NetworkMapPage = () => {
                                 {/* Back to results button — only shown when navigated from FindRoutesPage */}
                                 {cameFromFindRoutes.current && (
                                     <button
-                                        onClick={() => navigate(-1)}
-                                        className="flex items-center gap-1.5 px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm rounded-xl border border-gray-200 transition-colors shrink-0"
+                                        onClick={() => navigate('/find-routes')}
+                                        className={`flex items-center gap-1.5 px-3 py-2 font-semibold text-sm rounded-xl border transition-colors shrink-0 ${isDarkMode ? 'bg-slate-800 hover:bg-slate-700 text-gray-200 border-slate-700' : 'bg-gray-100 hover:bg-gray-200 text-gray-700 border-gray-200'}`}
                                     >
                                         <ArrowLeft className="w-4 h-4" />
                                         Back
@@ -854,23 +891,23 @@ const NetworkMapPage = () => {
                             {/* Row 2: Route visualizer + Clear button */}
                             <div className="flex flex-col sm:flex-row gap-3">
                                 {/* Route Visualizer */}
-                                <div className="flex-grow flex flex-col sm:flex-row gap-3 bg-gray-50 px-4 py-3 rounded-xl border border-gray-100 items-start sm:items-center min-w-0">
+                                <div className={`flex-grow flex flex-col sm:flex-row gap-3 px-4 py-3 rounded-xl border items-start sm:items-center min-w-0 ${isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-gray-50 border-gray-100'}`}>
                                     <div className="flex items-center gap-2 min-w-0">
                                         <MapPin className="w-4 h-4 text-green-600 shrink-0" />
-                                        <span className="font-medium text-gray-700 text-sm truncate">{firstStop.stop_name || 'Start'}</span>
+                                        <span className={`font-medium text-sm truncate ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>{firstStop.stop_name || 'Start'}</span>
                                     </div>
-                                    <div className="hidden sm:block flex-grow border-t-2 border-dashed border-gray-300 self-center mx-2"></div>
-                                    <div className="sm:hidden border-l-2 border-dashed border-gray-300 h-4 ml-2"></div>
+                                    <div className={`hidden sm:block flex-grow border-t-2 border-dashed self-center mx-2 ${isDarkMode ? 'border-slate-600' : 'border-gray-300'}`}></div>
+                                    <div className={`sm:hidden border-l-2 border-dashed h-4 ml-2 ${isDarkMode ? 'border-slate-600' : 'border-gray-300'}`}></div>
                                     <div className="flex items-center gap-2 min-w-0">
                                         <Navigation className="w-4 h-4 text-red-600 shrink-0" />
-                                        <span className="font-medium text-gray-700 text-sm truncate">{lastStop.stop_name || 'End'}</span>
+                                        <span className={`font-medium text-sm truncate ${isDarkMode ? 'text-gray-200' : 'text-gray-700'}`}>{lastStop.stop_name || 'End'}</span>
                                     </div>
                                 </div>
 
                                 {/* Clear button */}
                                 <button
                                     onClick={handleClearRouting}
-                                    className="flex items-center justify-center gap-2 px-5 py-3 bg-red-50 text-red-600 border border-red-100 rounded-xl hover:bg-red-100 transition-colors font-bold text-sm whitespace-nowrap shrink-0"
+                                    className={`flex items-center justify-center gap-2 px-5 py-3 border rounded-xl transition-colors font-bold text-sm whitespace-nowrap shrink-0 ${isDarkMode ? 'bg-red-900/30 text-red-400 border-red-900/50 hover:bg-red-900/50' : 'bg-red-50 text-red-600 border-red-100 hover:bg-red-100'}`}
                                 >
                                     <XCircle className="w-4 h-4" />
                                     Clear Route
@@ -1006,8 +1043,8 @@ const NetworkMapPage = () => {
                             
                             return (
                             /* Route Instructions Panel */
-                            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col h-full">
-                                <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <div className={`rounded-2xl shadow-sm border p-5 flex flex-col h-full ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-gray-100 text-gray-900'}`}>
+                                <h3 className={`font-bold mb-4 flex items-center gap-2 ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>
                                     <Navigation className="w-5 h-5 text-accent-orange" />
                                     Journey Steps
                                 </h3>
@@ -1019,22 +1056,22 @@ const NetworkMapPage = () => {
                                         const boardingStop = segment.boardingStop || segStops[0]?.stop_name || segStops[0]?.name || '';
                                         const alightingStop = segment.alightingStop || segStops[segStops.length - 1]?.stop_name || segStops[segStops.length - 1]?.name || '';
                                         return (
-                                        <div key={index} className="relative pl-8 pb-6 last:pb-0 border-l-2 border-gray-100 last:border-l-0 ml-2">
+                                        <div key={index} className={`relative pl-8 pb-6 last:pb-0 border-l-2 last:border-l-0 ml-2 ${isDarkMode ? 'border-slate-700' : 'border-gray-100'}`}>
                                             <div
-                                                className="absolute -left-[9px] top-0 w-4 h-4 rounded-full border-2 border-white shadow-sm"
+                                                className={`absolute -left-[9px] top-0 w-4 h-4 rounded-full border-2 shadow-sm ${isDarkMode ? 'border-slate-900' : 'border-white'}`}
                                                 style={{ backgroundColor: segColor }}
                                             ></div>
-                                            <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
-                                                <p className="text-xs text-gray-500 font-bold mb-1">STEP {index + 1}</p>
-                                                <p className="font-bold text-gray-900 mb-2">
+                                            <div className={`rounded-xl p-3 border ${isDarkMode ? 'bg-slate-800 border-slate-700' : 'bg-gray-50 border-gray-100'}`}>
+                                                <p className={`text-xs font-bold mb-1 ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>STEP {index + 1}</p>
+                                                <p className={`font-bold mb-2 ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>
                                                     Take <span style={{ color: segColor }}>{routeName}</span>
                                                 </p>
                                                 {boardingStop && (
                                                     <div className="flex items-start gap-2 mb-1">
                                                         <div className="w-2 h-2 rounded-full bg-green-500 mt-1 shrink-0" />
                                                         <div>
-                                                            <p className="text-[10px] text-gray-400 font-semibold uppercase leading-none mb-0.5">Board at</p>
-                                                            <p className="text-xs text-gray-700 font-medium leading-snug">{boardingStop}</p>
+                                                            <p className={`text-[10px] uppercase leading-none mb-0.5 ${isDarkMode ? 'text-gray-400 font-bold' : 'text-gray-400 font-semibold'}`}>Board at</p>
+                                                            <p className={`text-xs font-medium leading-snug ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{boardingStop}</p>
                                                         </div>
                                                     </div>
                                                 )}
@@ -1042,13 +1079,13 @@ const NetworkMapPage = () => {
                                                     <div className="flex items-start gap-2">
                                                         <div className="w-2 h-2 rounded-full bg-red-400 mt-1 shrink-0" />
                                                         <div>
-                                                            <p className="text-[10px] text-gray-400 font-semibold uppercase leading-none mb-0.5">{index < segments.length - 1 ? 'Transfer at' : 'Alight at'}</p>
-                                                            <p className="text-xs text-gray-700 font-medium leading-snug">{alightingStop}</p>
+                                                            <p className={`text-[10px] uppercase leading-none mb-0.5 ${isDarkMode ? 'text-gray-400 font-bold' : 'text-gray-400 font-semibold'}`}>{index < segments.length - 1 ? 'Transfer at' : 'Alight at'}</p>
+                                                            <p className={`text-xs font-medium leading-snug ${isDarkMode ? 'text-gray-300' : 'text-gray-700'}`}>{alightingStop}</p>
                                                         </div>
                                                     </div>
                                                 )}
                                                 {segStops.length > 0 && (
-                                                    <p className="text-[10px] text-gray-400 mt-2">{segStops.length} stops</p>
+                                                    <p className={`text-[10px] mt-2 ${isDarkMode ? 'text-gray-400' : 'text-gray-400'}`}>{segStops.length} stops</p>
                                                 )}
                                             </div>
                                         </div>
@@ -1057,21 +1094,21 @@ const NetworkMapPage = () => {
 
                                     {/* Destination Marker */}
                                     <div className="relative pl-6 pt-2">
-                                        <div className="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-red-500 border-2 border-white shadow-sm"></div>
-                                        <p className="font-bold text-gray-900">Arrive at {lastStop.stop_name || 'Destination'}</p>
+                                        <div className={`absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-red-500 border-2 shadow-sm ${isDarkMode ? 'border-slate-900' : 'border-white'}`}></div>
+                                        <p className={`font-bold ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>Arrive at {lastStop.stop_name || 'Destination'}</p>
                                     </div>
                                 </div>
                             </div>
                             );
                         })() : (
                             /* Active Routes Panel */
-                            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col h-full bg-accent-orange/5">
+                            <div className={`rounded-2xl shadow-sm border p-5 flex flex-col h-full ${isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-gray-100 bg-accent-orange/5'}`}>
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2 text-accent-orange font-bold text-lg">
                                         <Layers className="w-5 h-5" />
                                         <span>{t('activeRoutes') || 'Available Services'}</span>
                                     </div>
-                                    <span className="text-xs font-medium text-gray-400 bg-gray-50 px-2 py-1 rounded-full">
+                                    <span className={`text-xs font-medium px-2 py-1 rounded-full ${isDarkMode ? 'text-gray-400 bg-slate-800' : 'text-gray-400 bg-gray-50'}`}>
                                         {visibleCount} {t('visible') || 'visible'}
                                     </span>
                                 </div>
@@ -1088,7 +1125,7 @@ const NetworkMapPage = () => {
                                     </button>
                                     <button
                                         onClick={() => toggleAll(false)}
-                                        className="flex-1 py-3 px-4 rounded-xl bg-gray-100 text-gray-600 hover:bg-gray-200 transition-all font-semibold"
+                                        className={`flex-1 py-3 px-4 rounded-xl transition-all font-semibold ${isDarkMode ? 'bg-slate-800 text-gray-300 hover:bg-slate-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                                     >
                                         <span className="flex items-center justify-center gap-2">
                                             <EyeOff className="w-4 h-4" />
@@ -1101,30 +1138,30 @@ const NetworkMapPage = () => {
                                     {routesList.map((routeName) => {
                                         const route = routes[routeName];
                                         return (
-                                            <div
-                                                key={routeName}
-                                                className={`group relative p-3 rounded-xl border transition-all cursor-pointer ${route.visible
-                                                    ? 'bg-white border-orange-100 shadow-sm'
-                                                    : 'bg-gray-50 border-transparent opacity-60'
+                                                <div
+                                                    className={`group relative p-3 rounded-xl border transition-all cursor-pointer ${
+                                                        route.visible
+                                                            ? (isDarkMode ? 'bg-slate-800 border-slate-700 shadow-sm' : 'bg-white border-orange-100 shadow-sm')
+                                                            : (isDarkMode ? 'bg-slate-900 border-transparent opacity-60' : 'bg-gray-50 border-transparent opacity-60')
                                                     }`}
-                                                onClick={() => toggleRoute(routeName)}
-                                            >
-                                                <div className="flex items-center justify-between">
-                                                    <div className="flex items-center gap-3">
-                                                        <div
-                                                            className="w-3 h-3 rounded-full shadow-sm"
-                                                            style={{ backgroundColor: route.color }}
-                                                        ></div>
-                                                        <span className={`font-bold text-sm ${route.visible ? 'text-gray-800' : 'text-gray-500'}`}>
-                                                            {routeName}
-                                                        </span>
+                                                    onClick={() => toggleRoute(routeName)}
+                                                >
+                                                    <div className="flex items-center justify-between">
+                                                        <div className="flex items-center gap-3">
+                                                            <div
+                                                                className="w-3 h-3 rounded-full shadow-sm"
+                                                                style={{ backgroundColor: route.color }}
+                                                            ></div>
+                                                            <span className={`font-bold text-sm ${route.visible ? (isDarkMode ? 'text-gray-200' : 'text-gray-800') : (isDarkMode ? 'text-gray-500' : 'text-gray-500')}`}>
+                                                                {routeName}
+                                                            </span>
+                                                        </div>
+                                                        {route.visible ? (
+                                                            <Eye className="w-4 h-4 text-accent-orange" />
+                                                        ) : (
+                                                            <EyeOff className={`w-4 h-4 ${isDarkMode ? 'text-gray-600' : 'text-gray-400'}`} />
+                                                        )}
                                                     </div>
-                                                    {route.visible ? (
-                                                        <Eye className="w-4 h-4 text-accent-orange" />
-                                                    ) : (
-                                                        <EyeOff className="w-4 h-4 text-gray-400" />
-                                                    )}
-                                                </div>
                                             </div>
                                         );
                                     })}
@@ -1142,22 +1179,22 @@ const NetworkMapPage = () => {
 
                         {/* Info Card */}
                         {!routingMode && (
-                            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-                                <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
+                            <div className={`rounded-2xl shadow-sm border p-5 ${isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-gray-100 text-gray-900'}`}>
+                                <h3 className={`font-bold mb-3 flex items-center gap-2 ${isDarkMode ? 'text-gray-100' : 'text-gray-900'}`}>
                                     <Info className="w-4 h-4 text-accent-orange" />
                                     {t('legend') || 'Map Legend'}
                                 </h3>
-                                <div className="space-y-2 text-sm text-gray-600">
+                                <div className={`space-y-2 text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
                                     <div className="flex items-center gap-2">
-                                        <span className="w-2 h-2 rounded-full bg-white border-2 border-gray-400"></span>
+                                        <span className={`w-2 h-2 rounded-full border-2 ${isDarkMode ? 'bg-slate-900 border-gray-500' : 'bg-white border-gray-400'}`}></span>
                                         <span>Bus/Train Stop</span>
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <span className="w-6 h-1 rounded-full bg-accent-orange"></span>
                                         <span>Transit Route</span>
                                     </div>
-                                    <div className="mt-3 pt-3 border-t border-gray-100">
-                                        <p className="text-xs text-gray-500">
+                                    <div className={`mt-3 pt-3 border-t ${isDarkMode ? 'border-slate-800' : 'border-gray-100'}`}>
+                                        <p className={`text-xs ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                                             💡 Zoom in to see stops and route labels
                                         </p>
                                     </div>
@@ -1210,7 +1247,7 @@ const NetworkMapPage = () => {
 
                             {/* ROUTING MODE: Show specific path and segments */}
                             {routingMode && routingData && (
-                                <RoutingMapLayer routingData={routingData} getRouteColor={getRouteColor} />
+                                <RoutingMapLayer routingData={routingData} getRouteColor={getRouteColor} isDarkMode={isDarkMode} />
                             )}
                         </MapContainer>
                     </div>
