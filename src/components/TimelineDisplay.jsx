@@ -15,6 +15,53 @@ const TimelineDisplay = ({ route, className = '' }) => {
   const { timeline, realTimeStart12Hour } = route;
   const { summary, stops } = timeline;
 
+  // Convert time to Pakistan Standard Time 12-hour format
+  const formatTimePkt = (timeStr, fallbackTime) => {
+    // If we only have the fallback (e.g. '11:02 AM') but want to convert it
+    const activeTimeStr = timeStr || fallbackTime;
+    if (!activeTimeStr) return fallbackTime;
+    
+    try {
+      let hours = 0;
+      let minutes = 0;
+      let seconds = 0;
+
+      const is12Hour = activeTimeStr.match(/(AM|PM)/i);
+      
+      if (is12Hour) {
+        const match12 = activeTimeStr.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if (!match12) return fallbackTime;
+        let h = parseInt(match12[1], 10);
+        minutes = parseInt(match12[2], 10);
+        const ampm = match12[3].toUpperCase();
+        if (ampm === 'PM' && h < 12) h += 12;
+        if (ampm === 'AM' && h === 12) h = 0;
+        hours = h;
+      } else {
+        const match24 = activeTimeStr.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?/);
+        if (!match24) return fallbackTime;
+        hours = parseInt(match24[1], 10);
+        minutes = parseInt(match24[2], 10);
+        seconds = match24[3] ? parseInt(match24[3], 10) : 0;
+      }
+      
+      const d = new Date();
+      d.setUTCHours(hours, minutes, seconds, 0);
+      
+      return new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Karachi',
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true
+      }).format(d);
+    } catch (e) {
+      return fallbackTime;
+    }
+  };
+
+  const displayStartTime = formatTimePkt(summary?.startTime, realTimeStart12Hour);
+  const displayEndTime = formatTimePkt(summary?.endTime, summary?.endTime12Hour);
+
   if (!summary || !stops) {
     return null;
   }
@@ -53,11 +100,11 @@ const TimelineDisplay = ({ route, className = '' }) => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <p className="text-xs opacity-80 font-medium">Start Time</p>
-                <p className="font-bold text-sm">{realTimeStart12Hour}</p>
+                <p className="font-bold text-sm">{displayStartTime}</p>
               </div>
               <div>
                 <p className="text-xs opacity-80 font-medium">End Time</p>
-                <p className="font-bold text-sm">{summary.endTime12Hour}</p>
+                <p className="font-bold text-sm">{displayEndTime}</p>
               </div>
               <div>
                 <p className="text-xs opacity-80 font-medium">Waiting</p>
